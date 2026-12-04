@@ -61,6 +61,8 @@ plugins:
 
 For a `1.4.0` release, the updater can change `version = "1.3.2"` to `version = "1.4.0"` in `Cargo.toml`.
 
+If the selected manifest has no literal `[package]` version, the updater uses `[workspace.package]` in that file. Select the workspace root manifest for inherited member versions.
+
 ## Source
 
 - [SemRels/updater-cargo](https://github.com/SemRels/updater-cargo)
