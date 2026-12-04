@@ -29,7 +29,7 @@ plugins:
 | [publisher-gradle-plugin](https://github.com/SemRels/publisher-gradle-plugin) | `dir` (Standard `.`), `project` (Standard `:`, z. B. `:plugin`) | Prüft die Version des ausgewählten Gradle-Projekts und führt dessen `publishPlugins`-Task über den Wrapper aus. `GRADLE_PUBLISH_KEY` und `GRADLE_PUBLISH_SECRET` oder Gradle-Properties konfigurieren. Der Build darf die Veröffentlichungsversion nicht separat überschreiben. Dry-Run startet Gradle nicht und wertet die Version nicht aus. |
 | [publisher-vscode](https://github.com/SemRels/publisher-vscode) | `file` (erforderlich), `auth` (Standard `oidc`, alternativ `azure`) | Prüft eine vorhandene VSIX und veröffentlicht mit `vsce` über konfigurierte vertrauenswürdige Authentifizierung. Versionen müssen numerisch `X.Y.Z` sein; Paket- und VSIX-Identität müssen übereinstimmen. Marketplace-Prereleases werden beim Paketbau markiert, nicht mit einem SemVer-Suffix. `VSCE_PAT` wird aus der Kindprozessumgebung entfernt. Dry-Run startet `vsce` nicht. |
 
-Maven-, Dart-, RubyGems-, Hex-, Gradle- und VS-Code-Publisher benötigen die jeweiligen externen Programme auf `PATH`. Die Template-Container-Images enthalten diese Programme nicht; verwende die native Binärdatei in einer passend ausgestatteten Umgebung.
+Maven-, Dart-, RubyGems-, Hex-, Gradle- und VS-Code-Publisher benötigen die jeweiligen externen Programme auf `PATH`. Sie veröffentlichen keine Container-Images; verwende die native Binärdatei in einer passend ausgestatteten Umgebung.
 
 ## Updater
 
