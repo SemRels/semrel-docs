@@ -119,12 +119,17 @@ npm install --save-dev semantic-release
 
 Das ergänzt einen Job, der sonst vielleicht nur ein Go-Executable benötigt, um eine Node.js-Runtime und npm-Pakete. Setup-Zeit und Abhängigkeitsanzahl hängen von Runner, Lockfile und konfigurierten Plugins ab.
 
-semrel ersetzt den gesamten Block durch:
+Installiere beispielsweise die Linux-x86-64-Binärdatei und führe semrel aus:
 
 ```bash
-curl -L https://github.com/SemRels/semrel/releases/latest/download/semrel_linux_amd64.tar.gz | tar -xz
+version=0.29.0
+archive="semrel_${version}_linux_amd64.tar.gz"
+curl -fL -o "$archive" "https://github.com/SemRels/semrel/releases/download/v${version}/${archive}" &&
+tar -xzf "$archive" ./semrel &&
 ./semrel release
 ```
+
+Weitere Plattformen und aktuelle Versionen findest du in der [Installationsanleitung](/de/getting-started/installation/).
 
 ### Performance
 
