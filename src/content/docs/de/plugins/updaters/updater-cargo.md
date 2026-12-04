@@ -43,6 +43,8 @@ plugins:
 
 Für eine `1.4.0`-Release kann der Updater `version = "1.3.2"` in `Cargo.toml` zu `version = "1.4.0"` ändern.
 
+Fehlt im ausgewählten Manifest eine literale `[package]`-Version, wird `[workspace.package]` in dieser Datei aktualisiert. Wähle bei vererbten Versionen das Manifest im Workspace-Root.
+
 ## Quelle
 
 - [SemRels/updater-cargo](https://github.com/SemRels/updater-cargo)

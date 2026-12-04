@@ -31,8 +31,9 @@ plugins:
 
 | Name | Erforderlich | Standard | Beschreibung |
 | --- | --- | --- | --- |
-| `SEMREL_PLUGIN_FILE` | nein | `gradle.properties` | Gradle-Properties-Datei, die aktualisiert werden soll. |
-| `SEMREL_PLUGIN_KEY` | nein | `version` | Property-Schlüssel, der die Version speichert. |
+| `SEMREL_PLUGIN_FILE` | nein | `build.gradle` | Gradle-Properties- oder Build-Datei, die aktualisiert werden soll. |
+| `SEMREL_PLUGIN_KEY` | nein | `version` | Property-Schlüssel in `gradle.properties`. |
+| `SEMREL_PLUGIN_SNAPSHOT` | nein | `false` | Hängt `-SNAPSHOT` an die Zielversion an, falls noch nicht vorhanden. |
 
 ## Release-Kontextvariablen
 
@@ -44,6 +45,8 @@ plugins:
 ## Verhalten
 
 Für eine `1.4.0`-Release kann der Updater `version=1.3.2` in `gradle.properties` zu `version=1.4.0` umschreiben.
+
+Die konfigurierte Property muss genau einmal vorkommen. Build-Dateien unterstützen literale `version = "..."`-Zuweisungen auf Projektebene sowie direkt in `allprojects` oder `subprojects`; verschachtelte Dependency- und Publication-Versionen bleiben unverändert. Dynamische Versionen oder nicht unterstützte Slash-Ausdrücke führen zu einem Fehler. Für andere Strukturen eine gemeinsame `gradle.properties` oder eine explizite Ersetzungsregel verwenden. Nur die ausgewählte Datei wird geändert.
 
 ## Quelle
 

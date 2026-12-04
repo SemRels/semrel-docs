@@ -24,15 +24,13 @@ plugins:
     phase: pre-tag
     args:
       file: src/App/App.csproj
-      property: Version
 ```
 
 ## Umgebungsvariablen
 
 | Name | Erforderlich | Standard | Beschreibung |
 | --- | --- | --- | --- |
-| `SEMREL_PLUGIN_FILE` | nein | `*.csproj` | Projektdatei oder Glob, die bzw. der aktualisiert werden soll. |
-| `SEMREL_PLUGIN_PROPERTY` | nein | `Version` | XML-Eigenschaft, die die Paketversion speichert. |
+| `SEMREL_PLUGIN_FILE` | nein | `project.csproj` | Projekt- oder `.nuspec`-Datei, die aktualisiert werden soll. |
 
 ## Release-Kontextvariablen
 
@@ -44,6 +42,8 @@ plugins:
 ## Verhalten
 
 Für eine `1.4.0`-Release kann der Updater `<Version>1.3.2</Version>` zu `<Version>1.4.0</Version>` ändern.
+
+Der Updater ändert Projekt-Properties `<Version>` beziehungsweise die Metadatenversion `<version>` der `.nuspec`, nicht die Versionen von Abhängigkeiten.
 
 ## Quelle
 
