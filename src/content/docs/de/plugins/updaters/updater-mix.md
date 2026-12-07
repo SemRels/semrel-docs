@@ -9,14 +9,56 @@ description: Eine literale Mix-Projektversion aktualisieren.
 
 Aktualisiert genau eine literale Deklaration `@version "1.2.3"` oder `version: "1.2.3"`. Mehrdeutige oder dynamische Deklarationen werden abgelehnt; prüfe, ob die ausgewählte Deklaration die Projektversion ist.
 
+## Installation
+
+Solange die öffentliche Registry-Bereitstellung aussteht, lade die zu deinem System passende Binärdatei und ihre `.sha256`-Datei aus dem Release herunter und prüfe die Prüfsumme. Beispiel für Linux amd64 mit GitHub CLI: [v0.1.0](https://github.com/SemRels/updater-mix/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/updater-mix &&
+gh release download v0.1.0 --repo SemRels/updater-mix \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/updater-mix &&
+(cd .semrel/vendor/updater-mix && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/updater-mix/plugin-linux-amd64
+```
+
+Für andere Plattformen die passenden Asset-Namen im Release verwenden. Das folgende Beispiel nutzt den expliziten Pfad; entferne ihn erst, wenn das Plugin regulär über die Registry installiert ist.
+
+Ein versioniertes Container-Image ist ebenfalls verfügbar: `ghcr.io/semrels/updater-mix:0.1.0`.
+
+## Voraussetzungen
+
+Wähle die Mix-Quelldatei und prüfe, ob die passende literale `@version`- oder `version:`-Deklaration die Projektversion ist.
+
+## Konfiguration
+
 ```yaml
 plugins:
   - uses: "@semrel/updater-mix"
+    path: .semrel/vendor/updater-mix/plugin-linux-amd64
     phase: pre-tag
     args:
       file: mix.exs
 ```
 
-`SEMREL_PLUGIN_FILE` ist standardmäßig `mix.exs`. Die Release-Version stammt aus `SEMREL_VERSION` oder `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. `SEMREL_DRY_RUN=true` zeigt den vorgeschlagenen Inhalt, ohne zu schreiben.
+## Umgebungsvariablen
 
-[Quellcode](https://github.com/SemRels/updater-mix)
+`args` in `.semrel.yaml` wird durch semrel als `SEMREL_PLUGIN_*` bereitgestellt. Normale Umgebungsvariablen wie Zugangsdaten werden separat gesetzt.
+
+| Name | Erforderlich | Standard | Beschreibung |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | nein | `mix.exs` | Mix-Quelldatei mit genau einer unterstützten Versionsdeklaration. |
+
+## Release-Kontext
+
+`SEMREL_VERSION` hat Vorrang vor `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. `SEMREL_DRY_RUN=true` aktiviert den Dry-Run. Die genaue Prüftiefe steht unten.
+
+## Verhalten und Fehlersuche
+
+Dry-Run gibt den vorgeschlagenen Dateiinhalt aus, ohne ihn zu schreiben.
+
+Dynamische oder mehrere passende Deklarationen führen ohne Schreibzugriff zu einem Fehler. Dry-Run zeigt den vorgeschlagenen Inhalt; prüfe ihn vor einem echten Release.
+
+## Quellcode
+
+- [SemRels/updater-mix](https://github.com/SemRels/updater-mix)

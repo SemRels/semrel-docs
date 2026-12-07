@@ -9,16 +9,57 @@ description: Ein Elixir-Mix-Projekt auf Hex veröffentlichen.
 
 Wertet die Mix-Projektversion aus und führt anschließend `mix hex.publish package --yes` aus. Nur Mix-Projekte werden unterstützt.
 
+## Installation
+
+Solange die öffentliche Registry-Bereitstellung aussteht, lade die zu deinem System passende Binärdatei und ihre `.sha256`-Datei aus dem Release herunter und prüfe die Prüfsumme. Beispiel für Linux amd64 mit GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-hex/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-hex &&
+gh release download v0.1.0 --repo SemRels/publisher-hex \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-hex &&
+(cd .semrel/vendor/publisher-hex && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-hex/plugin-linux-amd64
+```
+
+Für andere Plattformen die passenden Asset-Namen im Release verwenden. Das folgende Beispiel nutzt den expliziten Pfad; entferne ihn erst, wenn das Plugin regulär über die Registry installiert ist.
+
+Für dieses Plugin wird kein Container-Image veröffentlicht; verwende die native Binärdatei in einer passend ausgestatteten Umgebung.
+
+## Voraussetzungen
+
+Installiere Elixir, Mix und Hex und konfiguriere vor dem Release die Hex-Authentifizierung. Unterstützt werden nur Mix-Projekte, keine eigenständigen rebar3-Projekte.
+
+## Konfiguration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-hex"
+    path: .semrel/vendor/publisher-hex/plugin-linux-amd64
     phase: release
     args:
       dir: .
 ```
 
-`SEMREL_PLUGIN_DIR` ist standardmäßig `.` und muss `mix.exs` enthalten. Mix und Hex installieren und die Authentifizierung konfigurieren, etwa mit `HEX_API_KEY`. Es wird kein Container-Image veröffentlicht.
+## Umgebungsvariablen
 
-Die ausgewertete Version muss `SEMREL_VERSION` oder `SEMREL_NEXT_VERSION` ohne führendes `v` entsprechen. Die Auswertung führt Projektcode aus. `SEMREL_DRY_RUN=true` zeigt die Vorschau ohne Mix-Aufruf oder Prüfung der ausgewerteten Version.
+`args` in `.semrel.yaml` wird durch semrel als `SEMREL_PLUGIN_*` bereitgestellt. Normale Umgebungsvariablen wie Zugangsdaten werden separat gesetzt.
 
-[Quellcode](https://github.com/SemRels/publisher-hex)
+| Name | Erforderlich | Standard | Beschreibung |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_DIR` | nein | `.` | Mix-Projektverzeichnis mit `mix.exs`. |
+| `HEX_API_KEY` | nein | — | Beispiel für Hex-Authentifizierung. |
+
+## Release-Kontext
+
+`SEMREL_VERSION` hat Vorrang vor `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. `SEMREL_DRY_RUN=true` aktiviert den Dry-Run. Die genaue Prüftiefe steht unten.
+
+## Verhalten und Fehlersuche
+
+Die Veröffentlichung führt `mix hex.publish package --yes` aus.
+
+Beim normalen Lauf wird das Projekt ausgewertet und damit Projektcode ausgeführt, bevor die Version verglichen wird. Dry-Run prüft nur das Verzeichnis und zeigt den Befehl: Projektversion und Authentifizierung werden nicht geprüft.
+
+## Quellcode
+
+- [SemRels/publisher-hex](https://github.com/SemRels/publisher-hex)

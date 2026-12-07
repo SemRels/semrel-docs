@@ -9,16 +9,56 @@ description: Publish a Dart or Flutter package.
 
 Validates the package name and version in `pubspec.yaml`, rejects `publish_to: none`, and runs `dart pub publish --force`.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-pubdev/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-pubdev &&
+gh release download v0.1.0 --repo SemRels/publisher-pubdev \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-pubdev &&
+(cd .semrel/vendor/publisher-pubdev && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-pubdev/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+No container image is published for this plugin; use the native binary in an environment with the required tools.
+
+## Prerequisites
+
+Install Dart on `PATH` and authenticate it for pub.dev or the configured hosted registry before running the release. The plugin delegates remaining package and registry checks to Dart.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-pubdev"
+    path: .semrel/vendor/publisher-pubdev/plugin-linux-amd64
     phase: release
     args:
       dir: .
 ```
 
-`SEMREL_PLUGIN_DIR` defaults to `.`. Authenticate Dart for pub.dev or the configured hosted registry beforehand. Dart must be on `PATH`; no container image is published.
+## Environment Variables
 
-The package version must match `SEMREL_VERSION` or, if unset, `SEMREL_NEXT_VERSION`, without a leading `v`. `SEMREL_DRY_RUN=true` validates the manifest without running Dart.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-pubdev)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_DIR` | no | `.` | Package directory containing `pubspec.yaml`. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run validates the manifest and previews the command without invoking Dart.
+
+A missing name, mismatched version or `publish_to: none` causes validation to fail. Dry-run validates the manifest but does not invoke Dart or test credentials.
+
+## Source
+
+- [SemRels/publisher-pubdev](https://github.com/SemRels/publisher-pubdev)

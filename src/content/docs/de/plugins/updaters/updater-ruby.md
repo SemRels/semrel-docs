@@ -9,14 +9,56 @@ description: Eine literale Ruby-Gem-Version aktualisieren.
 
 Aktualisiert genau eine literale Ruby-Deklaration `VERSION` oder `spec.version`. Einfache und doppelte Anführungszeichen sowie `.freeze` werden unterstützt; mehrdeutige oder dynamische Deklarationen werden abgelehnt. Prüfe, ob die gewählte Deklaration die Gem-Version ist.
 
+## Installation
+
+Solange die öffentliche Registry-Bereitstellung aussteht, lade die zu deinem System passende Binärdatei und ihre `.sha256`-Datei aus dem Release herunter und prüfe die Prüfsumme. Beispiel für Linux amd64 mit GitHub CLI: [v0.1.0](https://github.com/SemRels/updater-ruby/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/updater-ruby &&
+gh release download v0.1.0 --repo SemRels/updater-ruby \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/updater-ruby &&
+(cd .semrel/vendor/updater-ruby && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/updater-ruby/plugin-linux-amd64
+```
+
+Für andere Plattformen die passenden Asset-Namen im Release verwenden. Das folgende Beispiel nutzt den expliziten Pfad; entferne ihn erst, wenn das Plugin regulär über die Registry installiert ist.
+
+Ein versioniertes Container-Image ist ebenfalls verfügbar: `ghcr.io/semrels/updater-ruby:0.1.0`.
+
+## Voraussetzungen
+
+Wähle die Datei explizit und prüfe, ob ihre eine literale `VERSION`- oder `spec.version`-Deklaration die Gem-Version ist. Beide Anführungszeichen und `.freeze` werden unterstützt.
+
+## Konfiguration
+
 ```yaml
 plugins:
   - uses: "@semrel/updater-ruby"
+    path: .semrel/vendor/updater-ruby/plugin-linux-amd64
     phase: pre-tag
     args:
       file: lib/example/version.rb
 ```
 
-`SEMREL_PLUGIN_FILE` ist erforderlich. Die Release-Version stammt aus `SEMREL_VERSION` oder `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. Prereleases werden unverändert geschrieben; RubyGems normalisiert Bindestriche beim Bauen. Build-Metadaten werden abgelehnt. `SEMREL_DRY_RUN=true` zeigt den vorgeschlagenen Inhalt, ohne zu schreiben.
+## Umgebungsvariablen
 
-[Quellcode](https://github.com/SemRels/updater-ruby)
+`args` in `.semrel.yaml` wird durch semrel als `SEMREL_PLUGIN_*` bereitgestellt. Normale Umgebungsvariablen wie Zugangsdaten werden separat gesetzt.
+
+| Name | Erforderlich | Standard | Beschreibung |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | ja | — | Ruby-Datei mit genau einer unterstützten Versionsdeklaration. |
+
+## Release-Kontext
+
+`SEMREL_VERSION` hat Vorrang vor `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. `SEMREL_DRY_RUN=true` aktiviert den Dry-Run. Die genaue Prüftiefe steht unten.
+
+## Verhalten und Fehlersuche
+
+Dry-Run gibt den vorgeschlagenen Dateiinhalt aus, ohne ihn zu schreiben.
+
+Dynamische oder mehrere passende Deklarationen führen ohne Schreibzugriff zu einem Fehler. Prereleases werden unverändert geschrieben; RubyGems normalisiert Bindestriche beim Bauen. Build-Metadaten werden abgelehnt.
+
+## Quellcode
+
+- [SemRels/updater-ruby](https://github.com/SemRels/updater-ruby)

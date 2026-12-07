@@ -9,16 +9,56 @@ description: Deploy a single Maven project.
 
 Runs `mvn --batch-mode --no-transfer-progress -f <pom> deploy` for one POM with a literal project version and artifact ID. Inherited or property-based versions and multi-module POMs are unsupported.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-maven/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-maven &&
+gh release download v0.1.0 --repo SemRels/publisher-maven \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-maven &&
+(cd .semrel/vendor/publisher-maven && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-maven/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+No container image is published for this plugin; use the native binary in an environment with the required tools.
+
+## Prerequisites
+
+Maven must be on `PATH`. Configure the deployment repository and credentials in the POM and Maven settings. For Maven Central, configure an appropriate Central publishing plugin; Maven is responsible for packaging and signing.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-maven"
+    path: .semrel/vendor/publisher-maven/plugin-linux-amd64
     phase: release
     args:
       pom: pom.xml
 ```
 
-`SEMREL_PLUGIN_POM` defaults to `pom.xml`. Configure credentials and destination in Maven settings and the POM; Maven Central requires an appropriate publishing plugin. Maven must be on `PATH`; no container image is published.
+## Environment Variables
 
-The POM version must match `SEMREL_VERSION`, or `SEMREL_NEXT_VERSION` if unset, after removing a leading `v`. `SEMREL_DRY_RUN=true` validates the POM and prints the command without running Maven.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-maven)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_POM` | no | `pom.xml` | POM to deploy. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run validates the POM and previews the command without running Maven or deploying.
+
+If validation rejects the POM, check for exactly one literal project version and artifact ID; inherited versions, property references and multi-module POMs are unsupported.
+
+## Source
+
+- [SemRels/publisher-maven](https://github.com/SemRels/publisher-maven)

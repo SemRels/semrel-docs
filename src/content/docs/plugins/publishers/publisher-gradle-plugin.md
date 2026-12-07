@@ -9,17 +9,59 @@ description: Publish a project to the Gradle Plugin Portal.
 
 Checks the selected Gradle project's version and invokes its `publishPlugins` task through the wrapper.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-gradle-plugin/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-gradle-plugin &&
+gh release download v0.1.0 --repo SemRels/publisher-gradle-plugin \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-gradle-plugin &&
+(cd .semrel/vendor/publisher-gradle-plugin && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-gradle-plugin/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+No container image is published for this plugin; use the native binary in an environment with the required tools.
+
+## Prerequisites
+
+Configure Java, the Gradle wrapper and the Plugin Publish plugin before release. Provide Plugin Portal credentials via environment variables or Gradle properties rather than command-line arguments.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-gradle-plugin"
+    path: .semrel/vendor/publisher-gradle-plugin/plugin-linux-amd64
     phase: release
     args:
       dir: .
       project: ":plugin"
 ```
 
-`SEMREL_PLUGIN_DIR` defaults to `.` and must contain an executable `gradlew`. `SEMREL_PLUGIN_PROJECT` defaults to root (`:`); set an absolute project path for a subproject. Configure the Plugin Publish plugin, Java, and credentials using `GRADLE_PUBLISH_KEY` and `GRADLE_PUBLISH_SECRET` or Gradle properties. No container image is published.
+## Environment Variables
 
-The evaluated project version must match `SEMREL_VERSION` or `SEMREL_NEXT_VERSION` without a leading `v`; the build must not independently override the publication version. Gradle evaluation executes build code. `SEMREL_DRY_RUN=true` previews without running Gradle or checking the evaluated version.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-gradle-plugin)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_DIR` | no | `.` | Directory containing an executable `gradlew`. |
+| `SEMREL_PLUGIN_PROJECT` | no | `:` | Absolute Gradle project path, e.g. `:plugin`. |
+| `GRADLE_PUBLISH_KEY / GRADLE_PUBLISH_SECRET` | no | — | Plugin Portal credentials; alternatively use Gradle properties. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Publishing runs the selected project’s `publishPlugins` task through its wrapper.
+
+Only the selected project is published. Gradle evaluation runs build code; the build must not independently override the publication version. Dry-run does not run Gradle or verify its evaluated version.
+
+## Source
+
+- [SemRels/publisher-gradle-plugin](https://github.com/SemRels/publisher-gradle-plugin)

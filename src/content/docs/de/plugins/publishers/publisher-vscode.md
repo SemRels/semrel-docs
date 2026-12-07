@@ -9,17 +9,58 @@ description: Eine VS-Code-Erweiterung im Marketplace veröffentlichen.
 
 Prüft ein gebautes VSIX und veröffentlicht es mit `vsce publish --packagePath`.
 
+## Installation
+
+Solange die öffentliche Registry-Bereitstellung aussteht, lade die zu deinem System passende Binärdatei und ihre `.sha256`-Datei aus dem Release herunter und prüfe die Prüfsumme. Beispiel für Linux amd64 mit GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-vscode/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-vscode &&
+gh release download v0.1.0 --repo SemRels/publisher-vscode \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-vscode &&
+(cd .semrel/vendor/publisher-vscode && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-vscode/plugin-linux-amd64
+```
+
+Für andere Plattformen die passenden Asset-Namen im Release verwenden. Das folgende Beispiel nutzt den expliziten Pfad; entferne ihn erst, wenn das Plugin regulär über die Registry installiert ist.
+
+Für dieses Plugin wird kein Container-Image veröffentlicht; verwende die native Binärdatei in einer passend ausgestatteten Umgebung.
+
+## Voraussetzungen
+
+Installiere ein aktuelles `@vscode/vsce` mit Trusted-Publishing-Unterstützung auf `PATH`, konfiguriere Marketplace-Publisher-Trust und CI-Identität und baue die VSIX vor dem Release. `VSCE_PAT` wird aus dem Kindprozess entfernt.
+
+## Konfiguration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-vscode"
+    path: .semrel/vendor/publisher-vscode/plugin-linux-amd64
     phase: release
     args:
       file: dist/extension.vsix
       auth: oidc
 ```
 
-`SEMREL_PLUGIN_FILE` ist erforderlich. `SEMREL_PLUGIN_AUTH` wählt GitHub-Actions-Trusted-Publishing (`oidc`, Standard) oder Azure-Credentials (`azure`); Publisher-Vertrauen und CI-Identität vorher konfigurieren. `VSCE_PAT` wird aus der Kindprozessumgebung entfernt. Aktuelles `vsce` auf `PATH` installieren; es wird kein Container-Image veröffentlicht.
+## Umgebungsvariablen
 
-Paket- und VSIX-Identität müssen übereinstimmen. Ihre numerische `X.Y.Z`-Version muss `SEMREL_VERSION` oder `SEMREL_NEXT_VERSION` ohne führendes `v` entsprechen; SemVer-Prereleases und Build-Metadaten werden nicht unterstützt. Marketplace-Prereleases werden stattdessen beim Paketbau markiert. `SEMREL_DRY_RUN=true` prüft ohne `vsce`-Aufruf.
+`args` in `.semrel.yaml` wird durch semrel als `SEMREL_PLUGIN_*` bereitgestellt. Normale Umgebungsvariablen wie Zugangsdaten werden separat gesetzt.
 
-[Quellcode](https://github.com/SemRels/publisher-vscode)
+| Name | Erforderlich | Standard | Beschreibung |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | ja | — | Pfad zur gebauten VSIX. |
+| `SEMREL_PLUGIN_AUTH` | nein | `oidc` | `oidc` für GitHub-Actions-Trusted-Publishing oder `azure` für Azure-Zugangsdaten. |
+
+## Release-Kontext
+
+`SEMREL_VERSION` hat Vorrang vor `SEMREL_NEXT_VERSION`; ein führendes `v` wird entfernt. `SEMREL_DRY_RUN=true` aktiviert den Dry-Run. Die genaue Prüftiefe steht unten.
+
+## Verhalten und Fehlersuche
+
+Dry-Run prüft das Archiv und zeigt den Befehl, ohne `vsce` auszuführen.
+
+Paket- und VSIX-Identität müssen übereinstimmen. Versionen müssen numerisch `X.Y.Z` sein; SemVer-Prereleases und Build-Metadaten werden abgelehnt. Marketplace-Prereleases werden beim VSIX-Bau markiert. Dry-Run prüft die Authentifizierung nicht.
+
+## Quellcode
+
+- [SemRels/publisher-vscode](https://github.com/SemRels/publisher-vscode)

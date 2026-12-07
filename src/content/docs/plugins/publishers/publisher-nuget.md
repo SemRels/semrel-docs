@@ -9,17 +9,59 @@ description: Publish an existing NuGet package.
 
 Validates a prebuilt `.nupkg` and pushes it through a NuGet v3 service index. The root `.nuspec` must contain one ID and one version matching the release version.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-nuget/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-nuget &&
+gh release download v0.1.0 --repo SemRels/publisher-nuget \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-nuget &&
+(cd .semrel/vendor/publisher-nuget && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-nuget/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+A versioned container image is also available: `ghcr.io/semrels/publisher-nuget:0.1.0`.
+
+## Prerequisites
+
+Build the package before the release phase and set `NUGET_API_KEY` as a CI secret. The service index must be public and trusted: its advertised publish endpoint receives the key. Redirects and index authentication are not supported.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-nuget"
+    path: .semrel/vendor/publisher-nuget/plugin-linux-amd64
     phase: release
     args:
       file: dist/example.nupkg
       source: https://api.nuget.org/v3/index.json
 ```
 
-`SEMREL_PLUGIN_FILE` is required; `SEMREL_PLUGIN_SOURCE` defaults to nuget.org. Set `NUGET_API_KEY` in the environment. The key is sent in an HTTP header to the publish endpoint advertised by the index: use only trusted HTTPS sources. Redirects and index authentication are unsupported. Symbol packages are not uploaded separately.
+## Environment Variables
 
-`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` validates locally without a key or network request.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-nuget)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | yes | — | Path to the prebuilt `.nupkg`. |
+| `SEMREL_PLUGIN_SOURCE` | no | `https://api.nuget.org/v3/index.json` | HTTPS NuGet v3 service index. |
+| `NUGET_API_KEY` | yes* | — | API key passed in the upload header; not needed in dry-run. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run validates the archive locally without a key or network request.
+
+A package must contain exactly one root `.nuspec` with an ID and a matching version. Symbol packages are not uploaded separately; dry-run does not verify remote availability or credentials.
+
+## Source
+
+- [SemRels/publisher-nuget](https://github.com/SemRels/publisher-nuget)

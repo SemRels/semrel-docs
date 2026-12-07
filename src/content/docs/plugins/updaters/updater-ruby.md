@@ -9,14 +9,56 @@ description: Update a literal Ruby gem version.
 
 Updates exactly one literal Ruby `VERSION` or `spec.version` declaration. Single or double quotes and `.freeze` are supported; ambiguous or dynamic declarations are rejected. Verify that the selected declaration is the gem version.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/updater-ruby/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/updater-ruby &&
+gh release download v0.1.0 --repo SemRels/updater-ruby \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/updater-ruby &&
+(cd .semrel/vendor/updater-ruby && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/updater-ruby/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+A versioned container image is also available: `ghcr.io/semrels/updater-ruby:0.1.0`.
+
+## Prerequisites
+
+Choose the file explicitly and review that its one literal `VERSION` or `spec.version` declaration is the gem version. Both quote styles and `.freeze` are supported.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/updater-ruby"
+    path: .semrel/vendor/updater-ruby/plugin-linux-amd64
     phase: pre-tag
     args:
       file: lib/example/version.rb
 ```
 
-`SEMREL_PLUGIN_FILE` is required. The release version comes from `SEMREL_VERSION` or `SEMREL_NEXT_VERSION`, with a leading `v` removed. Prereleases are written as supplied; RubyGems normalizes hyphens when building. Build metadata is rejected. `SEMREL_DRY_RUN=true` prints the proposed content without writing.
+## Environment Variables
 
-[Source](https://github.com/SemRels/updater-ruby)
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
+
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | yes | — | Ruby file with exactly one supported version declaration. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run prints the proposed file content without writing it.
+
+Dynamic or multiple matching declarations fail without writing. Prereleases are written as supplied; RubyGems normalizes hyphens when building. Build metadata is rejected.
+
+## Source
+
+- [SemRels/updater-ruby](https://github.com/SemRels/updater-ruby)

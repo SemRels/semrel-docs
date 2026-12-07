@@ -9,17 +9,58 @@ description: Publish a VS Code extension to the Marketplace.
 
 Validates a prebuilt VSIX and publishes with `vsce publish --packagePath`.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-vscode/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-vscode &&
+gh release download v0.1.0 --repo SemRels/publisher-vscode \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-vscode &&
+(cd .semrel/vendor/publisher-vscode && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-vscode/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+No container image is published for this plugin; use the native binary in an environment with the required tools.
+
+## Prerequisites
+
+Install a current `@vscode/vsce` with trusted-publishing support on `PATH`, configure Marketplace publisher trust and the CI identity, and build the VSIX before release. `VSCE_PAT` is removed from the child process.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-vscode"
+    path: .semrel/vendor/publisher-vscode/plugin-linux-amd64
     phase: release
     args:
       file: dist/extension.vsix
       auth: oidc
 ```
 
-`SEMREL_PLUGIN_FILE` is required. `SEMREL_PLUGIN_AUTH` selects GitHub Actions trusted publishing (`oidc`, default) or Azure credentials (`azure`); configure publisher trust and the CI identity beforehand. `VSCE_PAT` is removed from the child process. Install a current `vsce` on `PATH`; no container image is published.
+## Environment Variables
 
-The package and VSIX identities must agree. Their numeric `X.Y.Z` version must match `SEMREL_VERSION` or `SEMREL_NEXT_VERSION`, without a leading `v`; SemVer prereleases and build metadata are unsupported. Marketplace prereleases must instead be marked when packaging. `SEMREL_DRY_RUN=true` validates without running `vsce`.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-vscode)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | yes | — | Path to the prebuilt VSIX. |
+| `SEMREL_PLUGIN_AUTH` | no | `oidc` | `oidc` for GitHub Actions trusted publishing or `azure` for Azure credentials. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run validates the archive and previews the command without invoking `vsce`.
+
+The package and VSIX identities must agree. Versions must be numeric `X.Y.Z`: SemVer prerelease suffixes and build metadata are rejected. Mark Marketplace prereleases when building the VSIX. Dry-run does not test authentication.
+
+## Source
+
+- [SemRels/publisher-vscode](https://github.com/SemRels/publisher-vscode)

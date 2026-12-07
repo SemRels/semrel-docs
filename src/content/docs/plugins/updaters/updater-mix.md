@@ -9,14 +9,56 @@ description: Update a literal Mix project version.
 
 Updates exactly one literal `@version "1.2.3"` or `version: "1.2.3"` declaration. Ambiguous or dynamic declarations are rejected; verify that the selected declaration is the project version.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/updater-mix/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/updater-mix &&
+gh release download v0.1.0 --repo SemRels/updater-mix \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/updater-mix &&
+(cd .semrel/vendor/updater-mix && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/updater-mix/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+A versioned container image is also available: `ghcr.io/semrels/updater-mix:0.1.0`.
+
+## Prerequisites
+
+Select the Mix source file and review that the matching literal `@version` or `version:` declaration is the project version.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/updater-mix"
+    path: .semrel/vendor/updater-mix/plugin-linux-amd64
     phase: pre-tag
     args:
       file: mix.exs
 ```
 
-`SEMREL_PLUGIN_FILE` defaults to `mix.exs`. The release version comes from `SEMREL_VERSION` or `SEMREL_NEXT_VERSION`, with a leading `v` removed. `SEMREL_DRY_RUN=true` prints the proposed content without writing.
+## Environment Variables
 
-[Source](https://github.com/SemRels/updater-mix)
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
+
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | no | `mix.exs` | Mix source file with exactly one supported version declaration. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run prints the proposed file content without writing it.
+
+Dynamic or multiple matching declarations fail without writing. Dry-run prints the proposed content, so inspect it before running a real release.
+
+## Source
+
+- [SemRels/updater-mix](https://github.com/SemRels/updater-mix)

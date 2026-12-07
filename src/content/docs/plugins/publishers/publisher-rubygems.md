@@ -9,16 +9,57 @@ description: Publish a prebuilt Ruby gem.
 
 Validates the embedded metadata of a prebuilt `.gem`, then runs `gem push`.
 
+## Installation
+
+While public registry deployment is pending, download the binary and its `.sha256` file for your platform from the release and verify the checksum. For example, on Linux amd64 with GitHub CLI: [v0.1.0](https://github.com/SemRels/publisher-rubygems/releases/tag/v0.1.0).
+
+```bash
+mkdir -p .semrel/vendor/publisher-rubygems &&
+gh release download v0.1.0 --repo SemRels/publisher-rubygems \
+  --pattern plugin-linux-amd64 --pattern plugin-linux-amd64.sha256 \
+  --dir .semrel/vendor/publisher-rubygems &&
+(cd .semrel/vendor/publisher-rubygems && sha256sum -c plugin-linux-amd64.sha256) &&
+chmod +x .semrel/vendor/publisher-rubygems/plugin-linux-amd64
+```
+
+For other platforms, use the matching release asset names. The configuration below uses the explicit path; remove it only after the plugin is installed through the registry.
+
+No container image is published for this plugin; use the native binary in an environment with the required tools.
+
+## Prerequisites
+
+Build the gem before the release phase. Install RubyGems on `PATH` and authenticate with its normal credentials or `GEM_HOST_API_KEY`; credentials are not passed as command arguments.
+
+## Configuration
+
 ```yaml
 plugins:
   - uses: "@semrel/publisher-rubygems"
+    path: .semrel/vendor/publisher-rubygems/plugin-linux-amd64
     phase: release
     args:
       file: pkg/example.gem
 ```
 
-`SEMREL_PLUGIN_FILE` is required. Authenticate RubyGems beforehand or set `GEM_HOST_API_KEY`. RubyGems must be on `PATH`; no container image is published.
+## Environment Variables
 
-The gem version must match `SEMREL_VERSION` or `SEMREL_NEXT_VERSION` without a leading `v`. RubyGems normalizes prerelease hyphens to `.pre.`; build metadata is unsupported. `SEMREL_DRY_RUN=true` validates without running RubyGems.
+`args` in `.semrel.yaml` are exposed by semrel as `SEMREL_PLUGIN_*`. Ordinary environment variables such as credentials are set separately.
 
-[Source](https://github.com/SemRels/publisher-rubygems)
+| Name | Required | Default | Description |
+| --- | --- | --- | --- |
+| `SEMREL_PLUGIN_FILE` | yes | — | Path to the prebuilt `.gem`. |
+| `GEM_HOST_API_KEY` | no | — | Optional RubyGems API key; alternatively use configured RubyGems credentials. |
+
+## Release Context Variables
+
+`SEMREL_VERSION` takes precedence over `SEMREL_NEXT_VERSION`; a leading `v` is removed. `SEMREL_DRY_RUN=true` enables dry-run. See below for what it validates.
+
+## Behavior and Troubleshooting
+
+Dry-run validates gem metadata and previews the command without invoking RubyGems.
+
+For release `1.2.3-rc.1`, RubyGems expects gem version `1.2.3.pre.rc.1`. Build metadata is unsupported; dry-run validates metadata without invoking `gem`.
+
+## Source
+
+- [SemRels/publisher-rubygems](https://github.com/SemRels/publisher-rubygems)
