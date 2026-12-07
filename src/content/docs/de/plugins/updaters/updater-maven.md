@@ -31,6 +31,7 @@ plugins:
 | Name | Erforderlich | Standard | Beschreibung |
 | --- | --- | --- | --- |
 | `SEMREL_PLUGIN_FILE` | nein | `pom.xml` | Maven-POM-Datei, die aktualisiert werden soll. |
+| `SEMREL_PLUGIN_SNAPSHOT` | nein | `false` | Hängt `-SNAPSHOT` an die Zielversion an, falls noch nicht vorhanden. |
 
 ## Release-Kontextvariablen
 
@@ -42,6 +43,8 @@ plugins:
 ## Verhalten
 
 Für eine `1.4.0`-Release kann der Updater `<version>1.3.2</version>` in `pom.xml` durch `<version>1.4.0</version>` ersetzen.
+
+Der Updater folgt rekursiv den `<modules>`, einschließlich der Module in allen Profilen unabhängig von ihrer Aktivierung, und aktualisiert passende Projekt-, Parent- und Dependency-Versionen innerhalb des Reactors. Unabhängige Versionen und externe Abhängigkeiten bleiben unverändert. Eine einzelne Property-Referenz als Root-Version wird unterstützt, wenn die Property in der Root-POM einen literalen Wert hat. Fehlende Module, nicht auflösbare Versions-Properties und Property-basierte Modulpfade führen zu einem Fehler. Der Dry-Run zeigt alle betroffenen POMs.
 
 ## Quelle
 
