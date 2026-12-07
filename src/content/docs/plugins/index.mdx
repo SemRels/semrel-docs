@@ -49,6 +49,8 @@ For migration from updater-only flows to packager/publisher pipelines, follow th
 | [`updater-replace`](/plugins/updaters/updater-replace/) | Updater | Replaces regular expressions or literal text in arbitrary project files. |
 | [`updater-terraform`](/plugins/updaters/updater-terraform/) | Updater | Updates a Terraform variable that stores the application version. |
 | [`updater-zig`](/plugins/updaters/updater-zig/) | Updater | Updates the top-level `.version` field in a Zig `build.zig.zon` manifest. |
+| [`updater-ruby`](/plugins/updaters/updater-ruby/) | Updater | Update Ruby gem versions. |
+| [`updater-mix`](/plugins/updaters/updater-mix/) | Updater | Update Elixir Mix project versions. |
 | [`packager-nfpm`](/plugins/packagers/packager-nfpm/) | Packager | Builds Linux packages (`deb`, `rpm`, `apk`) using nFPM. |
 | [`publisher-crates`](/plugins/publishers/publisher-crates/) | Publisher | Publishes Rust crates to crates.io using `cargo publish`. |
 | [`publisher-docker`](/plugins/publishers/publisher-docker/) | Publisher | Pushes one existing local Docker image and reports its immutable digest. |
@@ -56,24 +58,15 @@ For migration from updater-only flows to packager/publisher pipelines, follow th
 | [`publisher-npm`](/plugins/publishers/publisher-npm/) | Publisher | Publishes packages to npm with automatic npm/pnpm/yarn detection and provenance support. |
 | [`publisher-oci`](/plugins/publishers/publisher-oci/) | Publisher | Publishes release artifacts to OCI registries. |
 | [`publisher-pypi`](/plugins/publishers/publisher-pypi/) | Publisher | Builds and uploads Python distributions to PyPI or TestPyPI using `build` and `twine`. |
+| [`publisher-maven`](/plugins/publishers/publisher-maven/) | Publisher | Publish Maven packages. |
+| [`publisher-nuget`](/plugins/publishers/publisher-nuget/) | Publisher | Publish NuGet packages. |
+| [`publisher-pubdev`](/plugins/publishers/publisher-pubdev/) | Publisher | Publish Dart and Flutter packages. |
+| [`publisher-rubygems`](/plugins/publishers/publisher-rubygems/) | Publisher | Publish Ruby gems. |
+| [`publisher-hex`](/plugins/publishers/publisher-hex/) | Publisher | Publish Hex packages. |
+| [`publisher-gradle-plugin`](/plugins/publishers/publisher-gradle-plugin/) | Publisher | Publish Gradle plugins. |
+| [`publisher-vscode`](/plugins/publishers/publisher-vscode/) | Publisher | Publish VS Code extensions. |
 | [`provider-bitbucket`](/plugins/providers/provider-bitbucket/) | Provider | Publishes release information to Bitbucket and comments on included PRs. |
 | [`provider-git`](/plugins/providers/provider-git/) | Provider | Creates git tags and optionally pushes branch updates through the local Git remote. |
 | [`provider-gitea`](/plugins/providers/provider-gitea/) | Provider | Publishes releases to a Gitea instance and comments on included PRs. |
 | [`provider-github`](/plugins/providers/provider-github/) | Provider | Publishes releases to GitHub (and GHES) and comments on included PRs. |
 | [`provider-gitlab`](/plugins/providers/provider-gitlab/) | Provider | Publishes releases to GitLab and comments on included Merge Requests. |
-
-## Additional official plugins
-
-These plugins have released version `0.1.0`; public registry deployment is pending. See the [configuration reference](/plugins/planned-plugins/).
-
-| Plugin | Purpose |
-| --- | --- |
-| [publisher-maven](/plugins/publishers/publisher-maven/) | Publish Maven packages. |
-| [publisher-nuget](/plugins/publishers/publisher-nuget/) | Publish NuGet packages. |
-| [publisher-pubdev](/plugins/publishers/publisher-pubdev/) | Publish Dart and Flutter packages. |
-| [publisher-rubygems](/plugins/publishers/publisher-rubygems/) | Publish Ruby gems. |
-| [publisher-hex](/plugins/publishers/publisher-hex/) | Publish Hex packages. |
-| [publisher-gradle-plugin](/plugins/publishers/publisher-gradle-plugin/) | Publish Gradle plugins. |
-| [publisher-vscode](/plugins/publishers/publisher-vscode/) | Publish VS Code extensions. |
-| [updater-ruby](/plugins/updaters/updater-ruby/) | Update Ruby gem versions. |
-| [updater-mix](/plugins/updaters/updater-mix/) | Update Elixir Mix project versions. |

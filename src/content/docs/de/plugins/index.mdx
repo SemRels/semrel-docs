@@ -49,6 +49,8 @@ Für die Migration von Updater-only-Flows auf Packager/Publisher-Pipelines nutze
 | [`updater-replace`](/de/plugins/updaters/updater-replace/) | Updater | Ersetzt reguläre Ausdrücke oder wörtlichen Text in beliebigen Projektdateien. |
 | [`updater-terraform`](/de/plugins/updaters/updater-terraform/) | Updater | Aktualisiert eine Terraform-Variable, die die Anwendungsversion speichert. |
 | [`updater-zig`](/de/plugins/updaters/updater-zig/) | Updater | Aktualisiert das oberste `.version`-Feld in einem Zig-`build.zig.zon`-Manifest. |
+| [`updater-ruby`](/de/plugins/updaters/updater-ruby/) | Updater | Ruby-Gem-Versionen aktualisieren. |
+| [`updater-mix`](/de/plugins/updaters/updater-mix/) | Updater | Elixir-Mix-Projektversionen aktualisieren. |
 | [`packager-nfpm`](/de/plugins/packagers/packager-nfpm/) | Packager | Baut Linux-Pakete (`deb`, `rpm`, `apk`) mit nFPM. |
 | [`publisher-crates`](/de/plugins/publishers/publisher-crates/) | Publisher | Veröffentlicht Rust-Crates auf crates.io mit `cargo publish`. |
 | [`publisher-docker`](/de/plugins/publishers/publisher-docker/) | Publisher | Pusht ein vorhandenes lokales Docker-Image und meldet dessen unveränderlichen Digest. |
@@ -56,24 +58,15 @@ Für die Migration von Updater-only-Flows auf Packager/Publisher-Pipelines nutze
 | [`publisher-npm`](/de/plugins/publishers/publisher-npm/) | Publisher | Veröffentlicht Pakete in der npm-Registry mit automatischer npm/pnpm/yarn-Erkennung und Provenance. |
 | [`publisher-oci`](/de/plugins/publishers/publisher-oci/) | Publisher | Veröffentlicht Release-Artefakte in OCI-Registries. |
 | [`publisher-pypi`](/de/plugins/publishers/publisher-pypi/) | Publisher | Baut und veröffentlicht Python-Distributionen auf PyPI oder TestPyPI mittels `build` und `twine`. |
+| [`publisher-maven`](/de/plugins/publishers/publisher-maven/) | Publisher | Maven-Pakete veröffentlichen. |
+| [`publisher-nuget`](/de/plugins/publishers/publisher-nuget/) | Publisher | NuGet-Pakete veröffentlichen. |
+| [`publisher-pubdev`](/de/plugins/publishers/publisher-pubdev/) | Publisher | Dart- und Flutter-Pakete veröffentlichen. |
+| [`publisher-rubygems`](/de/plugins/publishers/publisher-rubygems/) | Publisher | Ruby-Gems veröffentlichen. |
+| [`publisher-hex`](/de/plugins/publishers/publisher-hex/) | Publisher | Hex-Pakete veröffentlichen. |
+| [`publisher-gradle-plugin`](/de/plugins/publishers/publisher-gradle-plugin/) | Publisher | Gradle-Plugins veröffentlichen. |
+| [`publisher-vscode`](/de/plugins/publishers/publisher-vscode/) | Publisher | VS-Code-Erweiterungen veröffentlichen. |
 | [`provider-bitbucket`](/de/plugins/providers/provider-bitbucket/) | Provider | Veröffentlicht Release-Informationen in Bitbucket und kommentiert enthaltene PRs. |
 | [`provider-git`](/de/plugins/providers/provider-git/) | Provider | Erstellt Git-Tags und überträgt optional Branch-Updates über das lokale Git-Remote. |
 | [`provider-gitea`](/de/plugins/providers/provider-gitea/) | Provider | Veröffentlicht Releases in einer Gitea-Instanz und kommentiert enthaltene PRs. |
 | [`provider-github`](/de/plugins/providers/provider-github/) | Provider | Veröffentlicht Releases auf GitHub (und GHES) und kommentiert enthaltene PRs. |
 | [`provider-gitlab`](/de/plugins/providers/provider-gitlab/) | Provider | Veröffentlicht Releases in GitLab und kommentiert enthaltene Merge Requests. |
-
-## Weitere offizielle Plugins
-
-Diese Plugins sind in Version `0.1.0` veröffentlicht; die Bereitstellung in der öffentlichen Registry steht noch aus. Details stehen in der [Konfigurationsreferenz](/de/plugins/planned-plugins/).
-
-| Plugin | Zweck |
-| --- | --- |
-| [publisher-maven](/de/plugins/publishers/publisher-maven/) | Maven-Pakete veröffentlichen. |
-| [publisher-nuget](/de/plugins/publishers/publisher-nuget/) | NuGet-Pakete veröffentlichen. |
-| [publisher-pubdev](/de/plugins/publishers/publisher-pubdev/) | Dart- und Flutter-Pakete veröffentlichen. |
-| [publisher-rubygems](/de/plugins/publishers/publisher-rubygems/) | Ruby-Gems veröffentlichen. |
-| [publisher-hex](/de/plugins/publishers/publisher-hex/) | Hex-Pakete veröffentlichen. |
-| [publisher-gradle-plugin](/de/plugins/publishers/publisher-gradle-plugin/) | Gradle-Plugins veröffentlichen. |
-| [publisher-vscode](/de/plugins/publishers/publisher-vscode/) | VS-Code-Erweiterungen veröffentlichen. |
-| [updater-ruby](/de/plugins/updaters/updater-ruby/) | Ruby-Gem-Versionen aktualisieren. |
-| [updater-mix](/de/plugins/updaters/updater-mix/) | Elixir-Mix-Projektversionen aktualisieren. |
