@@ -9,14 +9,14 @@ import compressor from 'astro-compressor';
 
 /**
  * Returns a Starlight badge object if `addedAt` is within the last NEW_BADGE_DAYS days.
- * After that period the badge automatically disappears — no manual cleanup needed.
+ * The scheduled daily rebuild removes expired badges from the static site.
  *
  * Usage in sidebar:
  *   { label: 'My Page', link: '/my-page/', ...newBadge('2026-06-30') }
  *
  * @param {string} addedAt  ISO date string (YYYY-MM-DD) when the page was added/significantly updated.
  */
-const NEW_BADGE_DAYS = 60;
+const NEW_BADGE_DAYS = 30;
 function newBadge(addedAt) {
   const added = new Date(addedAt);
   const cutoff = new Date();
@@ -352,13 +352,13 @@ export default defineConfig({
                 { label: 'updater-helm', link: '/plugins/updaters/updater-helm/' },
                 { label: 'updater-homebrew', link: '/plugins/updaters/updater-homebrew/' },
                 { label: 'updater-maven', link: '/plugins/updaters/updater-maven/' },
-                { label: 'updater-mix', link: '/plugins/updaters/updater-mix/' },
+                { label: 'updater-mix', link: '/plugins/updaters/updater-mix/', ...newBadge('2026-12-07') },
                 { label: 'updater-npm', link: '/plugins/updaters/updater-npm/' },
                 { label: 'updater-nuget', link: '/plugins/updaters/updater-nuget/' },
                 { label: 'updater-pubspec', link: '/plugins/updaters/updater-pubspec/', ...newBadge('2026-10-20') },
                 { label: 'updater-python', link: '/plugins/updaters/updater-python/' },
                 { label: 'updater-replace', link: '/plugins/updaters/updater-replace/', ...newBadge('2026-10-19') },
-                { label: 'updater-ruby', link: '/plugins/updaters/updater-ruby/' },
+                { label: 'updater-ruby', link: '/plugins/updaters/updater-ruby/', ...newBadge('2026-12-07') },
                 { label: 'updater-terraform', link: '/plugins/updaters/updater-terraform/' },
                 { label: 'updater-zig', link: '/plugins/updaters/updater-zig/', ...newBadge('2026-09-13') },
               ],
@@ -375,16 +375,16 @@ export default defineConfig({
                 { label: 'publisher-crates', link: '/plugins/publishers/publisher-crates/', ...newBadge('2026-10-20') },
                 { label: 'publisher-docker', link: '/plugins/publishers/publisher-docker/', ...newBadge('2026-07-24') },
                 { label: 'publisher-generic-http', link: '/plugins/publishers/publisher-generic-http/', ...newBadge('2026-06-01') },
-                { label: 'publisher-gradle-plugin', link: '/plugins/publishers/publisher-gradle-plugin/' },
-                { label: 'publisher-hex', link: '/plugins/publishers/publisher-hex/' },
-                { label: 'publisher-maven', link: '/plugins/publishers/publisher-maven/' },
+                { label: 'publisher-gradle-plugin', link: '/plugins/publishers/publisher-gradle-plugin/', ...newBadge('2026-12-07') },
+                { label: 'publisher-hex', link: '/plugins/publishers/publisher-hex/', ...newBadge('2026-12-07') },
+                { label: 'publisher-maven', link: '/plugins/publishers/publisher-maven/', ...newBadge('2026-12-07') },
                 { label: 'publisher-npm', link: '/plugins/publishers/publisher-npm/', ...newBadge('2026-10-20') },
-                { label: 'publisher-nuget', link: '/plugins/publishers/publisher-nuget/' },
+                { label: 'publisher-nuget', link: '/plugins/publishers/publisher-nuget/', ...newBadge('2026-12-07') },
                 { label: 'publisher-oci', link: '/plugins/publishers/publisher-oci/', ...newBadge('2026-06-01') },
-                { label: 'publisher-pubdev', link: '/plugins/publishers/publisher-pubdev/' },
+                { label: 'publisher-pubdev', link: '/plugins/publishers/publisher-pubdev/', ...newBadge('2026-12-07') },
                 { label: 'publisher-pypi', link: '/plugins/publishers/publisher-pypi/', ...newBadge('2026-10-20') },
-                { label: 'publisher-rubygems', link: '/plugins/publishers/publisher-rubygems/' },
-                { label: 'publisher-vscode', link: '/plugins/publishers/publisher-vscode/' },
+                { label: 'publisher-rubygems', link: '/plugins/publishers/publisher-rubygems/', ...newBadge('2026-12-07') },
+                { label: 'publisher-vscode', link: '/plugins/publishers/publisher-vscode/', ...newBadge('2026-12-07') },
               ],
             },
             {
