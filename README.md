@@ -1,5 +1,10 @@
 # semrel-docs
 
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+[![CI](https://github.com/SemRels/semrel-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/SemRels/semrel-docs/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/SemRels/semrel-docs/badge)](https://scorecard.dev/viewer/?uri=github.com/SemRels/semrel-docs)
+[![REUSE status](https://api.reuse.software/badge/github.com/SemRels/semrel-docs)](https://api.reuse.software/info/github.com/SemRels/semrel-docs)
+
 Documentation & website for semrel built with Astro and Starlight.
 
 ## Development
