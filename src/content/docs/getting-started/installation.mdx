@@ -38,12 +38,12 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
     Requires Go ≥ 1.22. The binary is placed in `$GOPATH/bin` (usually `~/go/bin`).
   </TabItem>
   <TabItem label="Binary download">
-    The examples use version `0.29.0`. Check [GitHub Releases](https://github.com/SemRels/semrel/releases/latest) for the latest version and replace it in the commands below. Release tags start with `v`, but archive filenames do not.
+    The examples use version `{{live.semrel.version}}`, the latest release when this page was built. Check [GitHub Releases](https://github.com/SemRels/semrel/releases) for newer versions. Release tags start with `v`, but archive filenames do not.
 
     **Linux and macOS:** Set `os` to `linux` or `darwin` (macOS), and `arch` to `amd64` (Intel/AMD x86-64) or `arm64` (64-bit ARM, including Apple Silicon). The example is for Linux x86-64:
 
     ```bash
-    version=0.29.0
+    version={{live.semrel.version}}
     os=linux
     arch=amd64
     archive="semrel_${version}_${os}_${arch}.tar.gz"
@@ -58,7 +58,7 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
     ```powershell
     $ErrorActionPreference = 'Stop'
-    $version = '0.29.0'
+    $version = '{{live.semrel.version}}'
     $arch = 'amd64'
     $archive = "semrel_${version}_windows_${arch}.zip"
     $installDir = Join-Path $env:LOCALAPPDATA 'semrel'
@@ -88,7 +88,7 @@ semrel --version
 
 Expected output:
 ```
-semrel version v0.9.0
+semrel version v{{live.semrel.version}}
 ```
 
 ## CI / CD
@@ -235,7 +235,7 @@ semrel version v0.9.0
 </Tabs>
 
 <Aside type="tip">
-  **Pin your image version in production.** Use `ghcr.io/semrels/semrel:0.9.0-alpine` instead of `latest` to ensure reproducible releases.
+  **Pin your image version in production.** Use `ghcr.io/semrels/semrel:{{live.semrel.imageVersion}}-alpine` instead of `latest` to ensure reproducible releases.
   See the [Docker guide](/guide/docker/) for all available tags.
 </Aside>
 

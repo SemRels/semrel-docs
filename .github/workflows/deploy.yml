@@ -7,7 +7,14 @@ on:
       - main
   pull_request:
   schedule:
+    # Daily rebuild refreshes build-time live data (versions, plugin catalog).
     - cron: '17 3 * * *'
+  # Release-triggered rebuild, e.g. from a release workflow in another SemRels repo:
+  #   gh api repos/SemRels/semrel-docs/dispatches -f event_type=semrel-release \
+  #     -F 'client_payload[repository]=SemRels/semrel' -F 'client_payload[tag]=v1.2.3'
+  repository_dispatch:
+    types: [semrel-release]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -39,6 +46,9 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Raises the GitHub API rate limit for build-time live data.
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Validate Pages artifact
         run: test -s dist/index.html

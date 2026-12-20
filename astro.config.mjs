@@ -6,6 +6,11 @@ import rehypeMermaid from 'rehype-mermaid';
 import sitemap from '@astrojs/sitemap';
 import compress from 'astro-compress';
 import compressor from 'astro-compressor';
+import liveData from './src/integrations/live-data.mjs';
+import { loadLiveData } from './src/data/live-data.mjs';
+
+// Fetched once per build and shared with the liveData() integration (cached on globalThis).
+const live = await loadLiveData();
 
 /**
  * Returns a Starlight badge object if `addedAt` is within the last NEW_BADGE_DAYS days.
@@ -74,6 +79,8 @@ export default defineConfig({
     }]],
   },
   integrations: [
+    // Fetches release versions & the plugin catalog at build time (offline fallback: src/data/live-data.snapshot.json)
+    liveData(),
     starlight({
       title: 'semrel',
       customCss: ['./src/styles/custom.css'],
@@ -193,13 +200,13 @@ export default defineConfig({
               priceCurrency: 'USD',
             },
             description:
-              'semrel is an open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, release-please, and GoReleaser with 46 official plugins and monorepo workspace support.',
+              `semrel is an open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, release-please, and GoReleaser with ${live.plugins.total} official plugins and monorepo workspace support.`,
             author: {
               '@type': 'Organization',
               name: 'SemRels',
               url: 'https://github.com/SemRels',
             },
-            softwareVersion: '0.28.2',
+            softwareVersion: live.semrel.version,
             downloadUrl: 'https://github.com/SemRels/semrel/releases',
             codeRepository: 'https://github.com/SemRels/semrel',
             programmingLanguage: 'Go',
@@ -207,7 +214,7 @@ export default defineConfig({
             featureList: [
               'Automated Semantic Versioning (SemVer) from Conventional Commits',
               'Zero Node.js dependency — single ~12 MB static Go binary',
-              '46 official plugins across 8 pipeline categories (Conditions, Analyzers, Generators, Updaters, Packagers, Publishers, Providers, Hooks)',
+              `${live.plugins.total} official plugins across 8 pipeline categories (Conditions, Analyzers, Generators, Updaters, Packagers, Publishers, Providers, Hooks)`,
               'Monorepo workspace support with topological dependency ordering',
               'Air-gap ready with SHA-256 pinned .semrel.lock and semrel plugin restore',
               'Supply-chain security with Sigstore Cosign v3, CycloneDX/SPDX SBOM, and SLSA Level 1 provenance',

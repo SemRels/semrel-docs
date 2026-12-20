@@ -1,6 +1,6 @@
 ---
 title: semrel — Semantic Release Automation Without Node.js (Alternative to semantic-release)
-description: semrel is the open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, GoReleaser, and release-please. Single binary, Conventional Commits, SemVer, 46 plugins, monorepo-ready, air-gap safe, and AI-native with an official MCP server.
+description: semrel is the open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, GoReleaser, and release-please. Single binary, Conventional Commits, SemVer, {{live.plugins.total}} plugins, monorepo-ready, air-gap safe, and AI-native with an official MCP server.
 template: doc
 tableOfContents: false
 hero:
@@ -57,7 +57,7 @@ head:
             "name": "How does semrel compare to GoReleaser and release-please?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GoReleaser OSS requires manual git tags and charges $3,300/yr for GoReleaser Pro features, whereas semrel automatically computes the next SemVer version from Conventional Commits and includes monorepo workspaces, Linux packaging (.deb/.rpm/.apk via packager-nfpm), and enterprise GHES support 100% free under Apache 2.0. Compared to release-please, semrel releases directly from CI by default; an intermediate release PR/MR is optional (release PR mode, GitHub and GitLab), and semrel supports 46 standalone plugins in any language."
+              "text": "GoReleaser OSS requires manual git tags and charges $3,300/yr for GoReleaser Pro features, whereas semrel automatically computes the next SemVer version from Conventional Commits and includes monorepo workspaces, Linux packaging (.deb/.rpm/.apk via packager-nfpm), and enterprise GHES support 100% free under Apache 2.0. Compared to release-please, semrel releases directly from CI by default; an intermediate release PR/MR will be optional (release PR mode for GitHub and GitLab, in preview for an upcoming semrel release), and semrel supports {{live.plugins.total}} standalone plugins in any language."
             }
           },
           {
@@ -89,7 +89,7 @@ head:
             "name": "Does semrel support AI agents and MCP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. semrel-mcp is the official Model Context Protocol (MCP) server for semrel. It lets AI agents such as GitHub Copilot, Claude, and Cursor search the plugin registry, install plugins, validate configuration, run doctor, lint, commitlint, and dry-runs, and generate a .semrel.yaml plus a CI pipeline for GitHub Actions, GitLab CI, Gitea/Forgejo, Bitbucket, CircleCI, or a generic shell script. Real releases are disabled by default and require an explicit opt-in. The updaters updater-ai-plugin and updater-mcp version AI tooling such as Claude/Copilot/Codex plugins, Agent Skills, custom agents, and MCP server.json manifests. These features are in preview."
+              "text": "Yes. semrel-mcp is the official Model Context Protocol (MCP) server for semrel. It lets AI agents such as GitHub Copilot, Claude, and Cursor search the plugin registry, install plugins, validate configuration, run doctor, lint, commitlint, and dry-runs, and generate a .semrel.yaml plus a CI pipeline for GitHub Actions, GitLab CI, Gitea/Forgejo, Bitbucket, CircleCI, or a generic shell script. Real releases are disabled by default and require an explicit opt-in. The updaters updater-ai-plugin and updater-mcp version AI tooling such as Claude/Copilot/Codex plugins, Agent Skills, custom agents, and MCP server.json manifests. semrel-mcp (v{{live.mcp.version}}), updater-ai-plugin and updater-mcp are released; the optional release PR/MR mode is in preview and requires an upcoming semrel release."
             }
           },
           {
@@ -97,7 +97,7 @@ head:
             "name": "Is semrel free and open source?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. semrel and all 46 official plugins are 100% free and open source under the Apache 2.0 license. There is no Pro tier, no paywall for monorepos or GitHub Enterprise Server (GHES), and no usage limits. Source code is available at https://github.com/SemRels/semrel."
+              "text": "Yes. semrel and all {{live.plugins.total}} official plugins are 100% free and open source under the Apache 2.0 license. There is no Pro tier, no paywall for monorepos or GitHub Enterprise Server (GHES), and no usage limits. Source code is available at https://github.com/SemRels/semrel."
             }
           }
         ]
