@@ -79,6 +79,42 @@ semrel release --github-output
 semrel release --config .github/semrel.yaml
 ```
 
+When [`release_pr.enabled`](/guide/configuration/#release_pr) is `true`, `semrel release` only releases a merged release commit and otherwise exits with "nothing to release". See [Release PR Mode](/guide/release-pr/).
+
+---
+
+## `semrel release-pr`
+
+> Preview — available from the next semrel release.
+
+Create, update or close the rolling release pull request (GitHub) or merge request (GitLab). Requires [`release_pr.enabled: true`](/guide/configuration/#release_pr) and a provider that supports release PRs. See [Release PR Mode](/guide/release-pr/) for the full workflow.
+
+```bash
+semrel release-pr [flags]
+```
+
+### Flags
+
+| Flag | Description |
+|------|-------------|
+| `--dry-run` | Plan the request without committing, pushing or changing it (global flag) |
+| `--github-output` | Write the result to `$GITHUB_OUTPUT` (GitHub Actions) |
+| `--gitlab-dotenv <file>` | Write the result as a dotenv artifact with `RELEASE_PR_*` keys (GitLab CI) |
+| `--output-file <file>` | Write the result to a file (`.json` or `.env`) |
+
+The result `action` is one of `created`, `updated`, `unchanged`, `closed`, `none` or `pending`. Output keys: `action`, `version`, `previous_version`, `bump`, `base`, `branch`, `pr_number`, `pr_url`, `pushed`, `dry_run`.
+
+### Examples
+
+```bash
+# Preview the next release PR
+semrel release-pr --dry-run -o json
+
+# Typical CI sequence on every push to the default branch
+semrel release --github-output      # releases a merged release PR, no-op otherwise
+semrel release-pr --github-output   # opens or updates the release PR
+```
+
 ---
 
 ## `semrel changelog`

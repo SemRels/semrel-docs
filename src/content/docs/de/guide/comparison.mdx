@@ -254,12 +254,13 @@ Die ausführliche Schritt-für-Schritt-Migrationsanleitung findest du unter [Von
 | Frage | semrel | release-please |
 |---|---|---|
 | **Vollautomatisch (kein PR-Gate)** | ✅ | ❌ PR erforderlich |
+| **Fortlaufender Release-PR (optional)** | ✅ [Release-PR-Modus](/de/guide/release-pr/) (Vorschau) — GitHub und GitLab | ✅ GitHub |
 | **Conventional Commits** | ✅ | ✅ |
 | **Forge-Integration** | ✅ GitHub, GitLab, Gitea/Forgejo, Bitbucket und plain Git | Auf GitHub ausgerichteter Workflow |
 | **Erweiterungsmodell** | ✅ Externe ausführbare Plugins | Eingebaute Release-Strategien und Component-Manifeste |
 | **Node.js-Abhängigkeit** | ❌ Keine | ✅ Erforderlich |
 
-Wähle release-please, wenn dein Team eine menschliche Freigabe vor jedem Release benötigt. Wähle semrel für vollständig automatisierte CI-Releases oder Nicht-GitHub-Forges.
+Wähle release-please, wenn dein Team eine menschliche Freigabe vor jedem Release benötigt und nur GitHub nutzt. Wähle semrel für vollständig automatisierte CI-Releases oder Nicht-GitHub-Forges – oder aktiviere den [Release-PR-Modus](/de/guide/release-pr/) von semrel (verfügbar ab dem nächsten semrel-Release), um dasselbe Review-Gate mit semrel-Plugins auf GitHub und GitLab zu erhalten.
 
 Die ausführliche Schritt-für-Schritt-Migrationsanleitung findest du unter [Von release-please zu semrel](/de/plugins/migrations/release-please/).
 
@@ -324,7 +325,7 @@ Brauchst du Cross-Plattform Go-Binärkompilierung?
   → Nein → semrel reicht
 
 Möchtest du PR-Genehmigung vor dem Release?
-  → Ja   → release-please
+  → Ja   → semrel Release-PR-Modus (GitHub/GitLab) oder release-please
   → Nein → semrel ✅
 
 Ist dein Projekt ausschließlich JavaScript/TypeScript?

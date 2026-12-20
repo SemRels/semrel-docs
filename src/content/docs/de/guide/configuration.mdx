@@ -551,6 +551,38 @@ Steuert, was passiert, wenn die berechnete nächste Version `version_ceiling` er
 
 Um die Obergrenze zu überschreiten, entferne `version_ceiling` aus deiner Konfigurationsdatei oder setze sie höher und committe die Änderung.
 
+## `release_pr`
+
+<Aside type="note" title="Vorschau — verfügbar ab dem nächsten semrel-Release">
+  Optionaler Release-PR-Modus. Ablauf, CI-Beispiele und Einschränkungen findest du im [Leitfaden zum Release-PR-Modus](/de/guide/release-pr/).
+</Aside>
+
+Sammelt release-relevante Änderungen in einem fortlaufenden Release Pull Request (GitHub) oder Merge Request (GitLab). Der Merge des Requests veröffentlicht genau die dort angezeigte Version.
+
+```yaml
+release_pr:
+  enabled: true
+  branch: semrel/release-{branch}
+  title: "chore(release): {version}"
+  labels: [release]
+  on_empty: close
+```
+
+| Schlüssel | Standard | Beschreibung |
+| --- | --- | --- |
+| `enabled` | `false` | Schaltet den Release-PR-Modus ein. Solange er aktiv ist, veröffentlicht `semrel release` nur gemergte Release-Commits. |
+| `branch` | `semrel/release-{branch}` | Head-Branch mit dem Release-Commit. `{version}` wird abgelehnt. |
+| `base` | aktueller Branch | Ziel-Branch des Requests. |
+| `title` | `chore(release): {version}` | Titel des Requests und Betreff des Release-Commits. Muss `{version}` enthalten. |
+| `labels` | — | Labels für den Request. |
+| `draft` | `false` | Neue Requests als Entwurf öffnen. |
+| `signoff` | `false` | `Signed-off-by` zum Release-Commit hinzufügen (DCO). |
+| `remote` | `origin` | Git-Remote, auf das der Release-Branch gepusht wird. |
+| `on_empty` | `close` | Offenen Request bei fehlenden Änderungen schließen (`close`) oder behalten (`keep`). |
+| `provider` | erstes `provider-*`-Plugin | Provider-Plugin-Eintrag für die Forge-API (`@semrel/provider-github` oder `@semrel/provider-gitlab`). |
+
+`release_pr` lässt sich noch nicht mit `workspace` kombinieren.
+
 ## `plugins`
 
 Eine geordnete Liste von Plugins, die für die Release Pipeline geladen werden.

@@ -254,12 +254,13 @@ For a step-by-step migration guide, see [From goreleaser to semrel](/plugins/mig
 | Concern | semrel | release-please |
 |---|---|---|
 | **Fully automated (no PR gate)** | ✅ | ❌ PR required |
+| **Rolling release PR (opt-in)** | ✅ [Release PR mode](/guide/release-pr/) (preview) — GitHub and GitLab | ✅ GitHub |
 | **Conventional Commits** | ✅ | ✅ |
 | **Forge integration** | ✅ GitHub, GitLab, Gitea/Forgejo, Bitbucket, and plain Git providers | GitHub-focused workflow |
 | **Extension model** | ✅ External executable plugins | Built-in release strategies and component manifests |
 | **Node.js dependency** | ❌ None | ✅ Required |
 
-Choose release-please if your team requires human sign-off before every release. Choose semrel for fully hands-off CI releases or non-GitHub forges.
+Choose release-please if your team requires human sign-off before every release and you only use GitHub. Choose semrel for fully hands-off CI releases or non-GitHub forges — or enable semrel's [release PR mode](/guide/release-pr/) (available from the next semrel release) to get the same review gate with semrel's plugins on GitHub and GitLab.
 
 For a step-by-step migration guide, see [From release-please to semrel](/plugins/migrations/release-please/).
 
@@ -324,7 +325,7 @@ Do you need cross-platform Go binary compilation?
   → No   → semrel is sufficient
 
 Do you want human PR approval before release?
-  → Yes  → release-please
+  → Yes  → semrel release PR mode (GitHub/GitLab) or release-please
   → No   → semrel ✅
 
 Is your project exclusively JavaScript/TypeScript?
