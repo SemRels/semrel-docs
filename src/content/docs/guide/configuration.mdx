@@ -550,6 +550,38 @@ Controls what happens when the calculated next version would reach or exceed `ve
 
 To promote past the ceiling, remove or raise `version_ceiling` in your config file and commit.
 
+## `release_pr`
+
+<Aside type="note" title="Preview — available from the next semrel release">
+  Opt-in release-PR mode. See the [Release PR Mode guide](/guide/release-pr/) for the workflow, CI examples and limitations.
+</Aside>
+
+Collects releasable changes in one rolling release pull request (GitHub) or merge request (GitLab). Merging the request releases exactly the version it shows.
+
+```yaml
+release_pr:
+  enabled: true
+  branch: semrel/release-{branch}
+  title: "chore(release): {version}"
+  labels: [release]
+  on_empty: close
+```
+
+| Key | Default | Description |
+| --- | --- | --- |
+| `enabled` | `false` | Turns release-PR mode on. While it is on, `semrel release` only releases merged release commits. |
+| `branch` | `semrel/release-{branch}` | Head branch carrying the release commit. `{version}` is rejected. |
+| `base` | current branch | Branch the request targets. |
+| `title` | `chore(release): {version}` | Request title and release-commit subject. Must contain `{version}`. |
+| `labels` | — | Labels added to the request. |
+| `draft` | `false` | Open new requests as drafts. |
+| `signoff` | `false` | Add `Signed-off-by` to the release commit (DCO). |
+| `remote` | `origin` | Git remote the release branch is pushed to. |
+| `on_empty` | `close` | `close` or `keep` the open request when nothing is releasable. |
+| `provider` | first `provider-*` plugin | Provider plugin entry used for the forge API (`@semrel/provider-github` or `@semrel/provider-gitlab`). |
+
+`release_pr` cannot be combined with `workspace` yet.
+
 ## `plugins`
 
 An ordered list of plugins to load for the release pipeline.

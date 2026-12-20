@@ -282,6 +282,8 @@ export default defineConfig({
             { label: 'Docker', link: '/guide/docker/' },
             { label: 'CI Outputs', translations: { de: 'CI-Outputs' }, link: '/guide/ci-outputs/' },
             { label: 'CI/CD Templates', link: '/guide/ci-cd-templates/', ...newBadge('2026-07-01') },
+            { label: 'Release PR Mode', translations: { de: 'Release-PR-Modus' }, link: '/guide/release-pr/', ...newBadge('2026-12-20') },
+            { label: 'AI & MCP', translations: { de: 'KI & MCP' }, link: '/guide/ai-mcp/', ...newBadge('2026-12-20') },
             { label: 'Schemas', link: '/guide/schemas/' },
             { label: 'Plugin Development', translations: { de: 'Plugin-Entwicklung' }, link: '/guide/plugin-development/' },
           ],
@@ -344,6 +346,7 @@ export default defineConfig({
             {
               label: 'Updaters',
               items: [
+                { label: 'updater-ai-plugin', link: '/plugins/updaters/updater-ai-plugin/', ...newBadge('2026-12-20') },
                 { label: 'updater-cargo', link: '/plugins/updaters/updater-cargo/' },
                 { label: 'updater-composer', link: '/plugins/updaters/updater-composer/', ...newBadge('2026-10-20') },
                 { label: 'updater-docker', link: '/plugins/updaters/updater-docker/' },
@@ -352,6 +355,7 @@ export default defineConfig({
                 { label: 'updater-helm', link: '/plugins/updaters/updater-helm/' },
                 { label: 'updater-homebrew', link: '/plugins/updaters/updater-homebrew/' },
                 { label: 'updater-maven', link: '/plugins/updaters/updater-maven/' },
+                { label: 'updater-mcp', link: '/plugins/updaters/updater-mcp/', ...newBadge('2026-12-20') },
                 { label: 'updater-mix', link: '/plugins/updaters/updater-mix/', ...newBadge('2026-12-07') },
                 { label: 'updater-npm', link: '/plugins/updaters/updater-npm/' },
                 { label: 'updater-nuget', link: '/plugins/updaters/updater-nuget/' },

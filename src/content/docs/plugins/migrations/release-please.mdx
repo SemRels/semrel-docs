@@ -9,6 +9,13 @@ import { Aside, Steps, LinkButton } from '@astrojs/starlight/components';
 
 This guide helps teams transition from release-please to semrel without losing release governance.
 
+<Aside type="tip" title="Keep the release PR — with semrel">
+  semrel's [release PR mode](/guide/release-pr/) (available from the next semrel release) keeps the familiar
+  release-please workflow: a rolling release PR (GitHub) or merge request (GitLab) is updated on every merge,
+  and merging it tags and publishes the release. Set `release_pr.enabled: true` and run `semrel release`
+  followed by `semrel release-pr` in CI.
+</Aside>
+
 ## Mapping at a glance
 
 | release-please behavior | semrel equivalent |
@@ -16,6 +23,7 @@ This guide helps teams transition from release-please to semrel without losing r
 | Release PR with version/changelog updates | semrel analyzer + generator output in CI |
 | Tag and release after merge | semrel provider + publish stages |
 | PR visibility and review gate | keep branch protection and run semrel post-merge |
+| Rolling release PR (`release-please-action`) | [`release_pr`](/guide/release-pr/) + `semrel release-pr` (preview) |
 
 ## Recommended rollout
 
