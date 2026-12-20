@@ -40,6 +40,8 @@ jobs:
         run: node --test scripts/cookie-consent.test.mjs
       - name: Build docs
         run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
       - name: Validate site artifact
         run: test -s dist/index.html
 

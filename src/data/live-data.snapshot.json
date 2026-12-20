@@ -1,0 +1,556 @@
+{
+  "generatedAt": "2026-12-20T14:38:48.241Z",
+  "sources": {
+    "semrel": "github",
+    "semrelImage": "ghcr",
+    "mcp": "github",
+    "mcpImage": "ghcr",
+    "plugins": "registry-api"
+  },
+  "semrel": {
+    "version": "0.31.2",
+    "tag": "v0.31.2",
+    "publishedAt": "2026-12-17T09:02:08Z",
+    "url": "https://github.com/SemRels/semrel/releases/tag/v0.31.2",
+    "imageVersion": "0.31.1",
+    "minor": "0.31"
+  },
+  "mcp": {
+    "version": "0.1.2",
+    "tag": "v0.1.2",
+    "publishedAt": "2026-12-20T14:26:55Z",
+    "url": "https://github.com/SemRels/semrel-mcp/releases/tag/v0.1.2",
+    "imageVersion": "0.1.2",
+    "minor": "0.1"
+  },
+  "plugins": {
+    "total": 57,
+    "byCategory": {
+      "condition": 6,
+      "analyzer": 2,
+      "generator": 3,
+      "updater": 19,
+      "packager": 1,
+      "publisher": 13,
+      "provider": 5,
+      "hook": 8
+    },
+    "latest": {
+      "analyzer-conventional": "0.5.4",
+      "analyzer-default": "0.6.0",
+      "condition-bitbucket-pipelines": "0.3.4",
+      "condition-circleci": "0.3.4",
+      "condition-generic": "0.6.5",
+      "condition-gitea-actions": "0.5.4",
+      "condition-github-actions": "0.4.4",
+      "condition-gitlab-ci": "0.6.5",
+      "generator-changelog-html": "0.8.4",
+      "generator-changelog-md": "0.10.3",
+      "generator-release-notes": "0.8.4",
+      "hook-discord": "0.3.4",
+      "hook-email": "0.5.5",
+      "hook-exec": "0.1.0",
+      "hook-gitplugin": "0.5.4",
+      "hook-jira": "0.5.4",
+      "hook-matrix": "0.6.4",
+      "hook-slack": "0.6.4",
+      "hook-teams": "0.5.3",
+      "packager-nfpm": "0.5.6",
+      "provider-bitbucket": "0.7.4",
+      "provider-git": "0.6.16",
+      "provider-gitea": "0.7.4",
+      "provider-github": "0.7.5",
+      "provider-gitlab": "0.9.3",
+      "publisher-crates": "0.4.4",
+      "publisher-docker": "0.3.4",
+      "publisher-generic-http": "0.5.6",
+      "publisher-gradle-plugin": "0.1.1",
+      "publisher-hex": "0.1.1",
+      "publisher-maven": "0.1.1",
+      "publisher-npm": "0.4.4",
+      "publisher-nuget": "0.1.1",
+      "publisher-oci": "0.5.6",
+      "publisher-pubdev": "0.1.1",
+      "publisher-pypi": "0.4.16",
+      "publisher-rubygems": "0.1.1",
+      "publisher-vscode": "0.1.1",
+      "updater-ai-plugin": "0.1.0",
+      "updater-cargo": "0.6.7",
+      "updater-composer": "0.4.9",
+      "updater-docker": "0.6.6",
+      "updater-go": "0.6.6",
+      "updater-gradle": "0.6.7",
+      "updater-helm": "0.7.10",
+      "updater-homebrew": "0.6.6",
+      "updater-maven": "0.6.9",
+      "updater-mcp": "0.1.0",
+      "updater-mix": "0.1.1",
+      "updater-npm": "0.7.10",
+      "updater-nuget": "0.6.8",
+      "updater-pubspec": "0.4.7",
+      "updater-python": "0.6.7",
+      "updater-replace": "0.1.0",
+      "updater-ruby": "0.1.1",
+      "updater-terraform": "0.6.9",
+      "updater-zig": "0.3.16"
+    },
+    "items": [
+      {
+        "namespace": "@semrel",
+        "name": "analyzer-conventional",
+        "category": "analyzer",
+        "description": "Conventional commits analyzer",
+        "latestVersion": "0.5.4",
+        "repository": "https://github.com/SemRels/analyzer-conventional"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "analyzer-default",
+        "category": "analyzer",
+        "description": "Default version analyzer",
+        "latestVersion": "0.6.0",
+        "repository": "https://github.com/SemRels/analyzer-default"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-bitbucket-pipelines",
+        "category": "condition",
+        "description": "Bitbucket Pipelines condition plugin for semrel — verifies running in Bitbucket Pipelines on the configured branch",
+        "latestVersion": "0.3.4",
+        "repository": "https://github.com/SemRels/condition-bitbucket-pipelines"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-circleci",
+        "category": "condition",
+        "description": "CircleCI condition plugin for semrel — verifies running in CircleCI on the configured branch",
+        "latestVersion": "0.3.4",
+        "repository": "https://github.com/SemRels/condition-circleci"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-generic",
+        "category": "condition",
+        "description": "Generic external condition",
+        "latestVersion": "0.6.5",
+        "repository": "https://github.com/SemRels/condition-generic"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-gitea-actions",
+        "category": "condition",
+        "description": "Gitea Actions condition",
+        "latestVersion": "0.5.4",
+        "repository": "https://github.com/SemRels/condition-gitea-actions"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-github-actions",
+        "category": "condition",
+        "description": "GitHub Actions condition",
+        "latestVersion": "0.4.4",
+        "repository": "https://github.com/SemRels/condition-github-actions"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "condition-gitlab-ci",
+        "category": "condition",
+        "description": "GitLab CI condition",
+        "latestVersion": "0.6.5",
+        "repository": "https://github.com/SemRels/condition-gitlab-ci"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "generator-changelog-html",
+        "category": "generator",
+        "description": "HTML changelog generator",
+        "latestVersion": "0.8.4",
+        "repository": "https://github.com/SemRels/generator-changelog-html"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "generator-changelog-md",
+        "category": "generator",
+        "description": "Markdown changelog generator",
+        "latestVersion": "0.10.3",
+        "repository": "https://github.com/SemRels/generator-changelog-md"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "generator-release-notes",
+        "category": "generator",
+        "description": "Release notes generator",
+        "latestVersion": "0.8.4",
+        "repository": "https://github.com/SemRels/generator-release-notes"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-discord",
+        "category": "hook",
+        "description": "Discord release notification hook plugin for semrel",
+        "latestVersion": "0.3.4",
+        "repository": "https://github.com/SemRels/hook-discord"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-email",
+        "category": "hook",
+        "description": "Email notification hook",
+        "latestVersion": "0.5.5",
+        "repository": "https://github.com/SemRels/hook-email"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-exec",
+        "category": "hook",
+        "description": "Phase-aware shell command hook",
+        "latestVersion": "0.1.0",
+        "repository": "https://github.com/SemRels/hook-exec"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-gitplugin",
+        "category": "hook",
+        "description": "Git plugin execution hook",
+        "latestVersion": "0.5.4",
+        "repository": "https://github.com/SemRels/hook-gitplugin"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-jira",
+        "category": "hook",
+        "description": "Jira integration hook",
+        "latestVersion": "0.5.4",
+        "repository": "https://github.com/SemRels/hook-jira"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-matrix",
+        "category": "hook",
+        "description": "Matrix notification hook",
+        "latestVersion": "0.6.4",
+        "repository": "https://github.com/SemRels/hook-matrix"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-slack",
+        "category": "hook",
+        "description": "Slack notification hook",
+        "latestVersion": "0.6.4",
+        "repository": "https://github.com/SemRels/hook-slack"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "hook-teams",
+        "category": "hook",
+        "description": "Microsoft Teams notification hook",
+        "latestVersion": "0.5.3",
+        "repository": "https://github.com/SemRels/hook-teams"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "packager-nfpm",
+        "category": "packager",
+        "description": "nFPM package builder for deb/rpm/apk artifacts",
+        "latestVersion": "0.5.6",
+        "repository": "https://github.com/SemRels/packager-nfpm"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "provider-bitbucket",
+        "category": "provider",
+        "description": "Bitbucket releases provider",
+        "latestVersion": "0.7.4",
+        "repository": "https://github.com/SemRels/provider-bitbucket"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "provider-git",
+        "category": "provider",
+        "description": "Git provider",
+        "latestVersion": "0.6.16",
+        "repository": "https://github.com/SemRels/provider-git"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "provider-gitea",
+        "category": "provider",
+        "description": "Gitea releases provider",
+        "latestVersion": "0.7.4",
+        "repository": "https://github.com/SemRels/provider-gitea"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "provider-github",
+        "category": "provider",
+        "description": "GitHub releases provider",
+        "latestVersion": "0.7.5",
+        "repository": "https://github.com/SemRels/provider-github"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "provider-gitlab",
+        "category": "provider",
+        "description": "GitLab releases provider",
+        "latestVersion": "0.9.3",
+        "repository": "https://github.com/SemRels/provider-gitlab"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-crates",
+        "category": "publisher",
+        "description": "crates.io publisher plugin for semrel — runs cargo publish after release",
+        "latestVersion": "0.4.4",
+        "repository": "https://github.com/SemRels/publisher-crates"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-docker",
+        "category": "publisher",
+        "description": "Existing Docker image publisher",
+        "latestVersion": "0.3.4",
+        "repository": "https://github.com/SemRels/publisher-docker"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-generic-http",
+        "category": "publisher",
+        "description": "Generic HTTP artifact publisher",
+        "latestVersion": "0.5.6",
+        "repository": "https://github.com/SemRels/publisher-generic-http"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-gradle-plugin",
+        "category": "publisher",
+        "description": "Gradle plugin publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-gradle-plugin"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-hex",
+        "category": "publisher",
+        "description": "Hex package publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-hex"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-maven",
+        "category": "publisher",
+        "description": "Maven package publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-maven"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-npm",
+        "category": "publisher",
+        "description": "npm publisher plugin for semrel — runs npm/pnpm/yarn publish after release",
+        "latestVersion": "0.4.4",
+        "repository": "https://github.com/SemRels/publisher-npm"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-nuget",
+        "category": "publisher",
+        "description": "NuGet package publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-nuget"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-oci",
+        "category": "publisher",
+        "description": "OCI artifact publisher",
+        "latestVersion": "0.5.6",
+        "repository": "https://github.com/SemRels/publisher-oci"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-pubdev",
+        "category": "publisher",
+        "description": "Dart and Flutter package publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-pubdev"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-pypi",
+        "category": "publisher",
+        "description": "PyPI publisher plugin for semrel — builds sdist/wheel and uploads via twine",
+        "latestVersion": "0.4.16",
+        "repository": "https://github.com/SemRels/publisher-pypi"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-rubygems",
+        "category": "publisher",
+        "description": "Ruby gem publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-rubygems"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "publisher-vscode",
+        "category": "publisher",
+        "description": "Visual Studio Code extension publisher",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/publisher-vscode"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-ai-plugin",
+        "category": "updater",
+        "description": "semrel updater for AI agent plugins, skills and extensions (Claude Code, Copilot, Gemini CLI, Agent Skills)",
+        "latestVersion": "0.1.0",
+        "repository": "https://github.com/SemRels/updater-ai-plugin"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-cargo",
+        "category": "updater",
+        "description": "Cargo dependency updater",
+        "latestVersion": "0.6.7",
+        "repository": "https://github.com/SemRels/updater-cargo"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-composer",
+        "category": "updater",
+        "description": "PHP Composer version updater plugin for semrel — bumps composer.json version field",
+        "latestVersion": "0.4.9",
+        "repository": "https://github.com/SemRels/updater-composer"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-docker",
+        "category": "updater",
+        "description": "Docker image updater",
+        "latestVersion": "0.6.6",
+        "repository": "https://github.com/SemRels/updater-docker"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-go",
+        "category": "updater",
+        "description": "Go module updater",
+        "latestVersion": "0.6.6",
+        "repository": "https://github.com/SemRels/updater-go"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-gradle",
+        "category": "updater",
+        "description": "Gradle dependency updater",
+        "latestVersion": "0.6.7",
+        "repository": "https://github.com/SemRels/updater-gradle"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-helm",
+        "category": "updater",
+        "description": "Helm chart updater",
+        "latestVersion": "0.7.10",
+        "repository": "https://github.com/SemRels/updater-helm"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-homebrew",
+        "category": "updater",
+        "description": "Homebrew formula updater",
+        "latestVersion": "0.6.6",
+        "repository": "https://github.com/SemRels/updater-homebrew"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-maven",
+        "category": "updater",
+        "description": "Maven dependency updater",
+        "latestVersion": "0.6.9",
+        "repository": "https://github.com/SemRels/updater-maven"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-mcp",
+        "category": "updater",
+        "description": "semrel updater for MCP server manifests (server.json)",
+        "latestVersion": "0.1.0",
+        "repository": "https://github.com/SemRels/updater-mcp"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-mix",
+        "category": "updater",
+        "description": "Elixir Mix project version updater",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/updater-mix"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-npm",
+        "category": "updater",
+        "description": "npm package updater",
+        "latestVersion": "0.7.10",
+        "repository": "https://github.com/SemRels/updater-npm"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-nuget",
+        "category": "updater",
+        "description": "NuGet package updater",
+        "latestVersion": "0.6.8",
+        "repository": "https://github.com/SemRels/updater-nuget"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-pubspec",
+        "category": "updater",
+        "description": "Dart/Flutter pubspec.yaml version updater plugin for semrel",
+        "latestVersion": "0.4.7",
+        "repository": "https://github.com/SemRels/updater-pubspec"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-python",
+        "category": "updater",
+        "description": "Python dependency updater",
+        "latestVersion": "0.6.7",
+        "repository": "https://github.com/SemRels/updater-python"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-replace",
+        "category": "updater",
+        "description": "Generic regex and literal file updater",
+        "latestVersion": "0.1.0",
+        "repository": "https://github.com/SemRels/updater-replace"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-ruby",
+        "category": "updater",
+        "description": "Ruby gem version updater",
+        "latestVersion": "0.1.1",
+        "repository": "https://github.com/SemRels/updater-ruby"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-terraform",
+        "category": "updater",
+        "description": "Terraform module updater",
+        "latestVersion": "0.6.9",
+        "repository": "https://github.com/SemRels/updater-terraform"
+      },
+      {
+        "namespace": "@semrel",
+        "name": "updater-zig",
+        "category": "updater",
+        "description": "Zig build.zig.zon updater",
+        "latestVersion": "0.3.16",
+        "repository": "https://github.com/SemRels/updater-zig"
+      }
+    ]
+  }
+}

@@ -5,12 +5,13 @@
 import type { Props } from '@astrojs/starlight/props';
 import StarlightHead from '@astrojs/starlight/components/Head.astro';
 import CookieConsent from './CookieConsent.astro';
+import { live } from '../data/live';
 
 const { entry } = Astro.props as Props;
 const frontmatter = entry?.data ?? {};
 const pageTitle = (frontmatter as { title?: string }).title ?? 'semrel';
 const pageDesc  = (frontmatter as { description?: string }).description ??
-  'semrel automates semantic versioning and release management using Conventional Commits and 46 official plugins — zero Node.js dependency.';
+  `semrel automates semantic versioning and release management using Conventional Commits and ${live.plugins.total} official plugins — zero Node.js dependency.`;
 const siteOrigin = Astro.site ?? new URL('https://www.semrel.io');
 const canonicalURL = new URL(Astro.url.pathname, siteOrigin).toString();
 const isDe = Astro.url.pathname.startsWith('/de/') || Astro.url.pathname === '/de';

@@ -38,12 +38,12 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
     Erfordert Go ≥ 1.22. Die Binärdatei wird in `$GOPATH/bin` abgelegt (normalerweise `~/go/bin`).
   </TabItem>
   <TabItem label="Binärdownload">
-    Die Beispiele verwenden Version `0.29.0`. Prüfe die aktuelle Version unter [GitHub Releases](https://github.com/SemRels/semrel/releases/latest) und ersetze sie in den folgenden Befehlen. Release-Tags beginnen mit `v`, Archivnamen dagegen nicht.
+    Die Beispiele verwenden Version `{{live.semrel.version}}`, das neueste Release zum Zeitpunkt des Site-Builds. Neuere Versionen findest du unter [GitHub Releases](https://github.com/SemRels/semrel/releases). Release-Tags beginnen mit `v`, Archivnamen dagegen nicht.
 
     **Linux und macOS:** Setze `os` auf `linux` oder `darwin` (macOS) und `arch` auf `amd64` (Intel/AMD x86-64) oder `arm64` (64-Bit-ARM, einschließlich Apple Silicon). Das Beispiel gilt für Linux x86-64:
 
     ```bash
-    version=0.29.0
+    version={{live.semrel.version}}
     os=linux
     arch=amd64
     archive="semrel_${version}_${os}_${arch}.tar.gz"
@@ -58,7 +58,7 @@ import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
 
     ```powershell
     $ErrorActionPreference = 'Stop'
-    $version = '0.29.0'
+    $version = '{{live.semrel.version}}'
     $arch = 'amd64'
     $archive = "semrel_${version}_windows_${arch}.zip"
     $installDir = Join-Path $env:LOCALAPPDATA 'semrel'
@@ -88,7 +88,7 @@ semrel --version
 
 Erwartete Ausgabe:
 ```
-semrel version v0.9.0
+semrel version v{{live.semrel.version}}
 ```
 
 ## CI / CD
@@ -235,7 +235,7 @@ semrel version v0.9.0
 </Tabs>
 
 <Aside type="tip">
-  **Pinne deine Image-Version in Produktion fest.** Verwende `ghcr.io/semrels/semrel:0.9.0-alpine` statt `latest`, damit deine Releases reproduzierbar bleiben.
+  **Pinne deine Image-Version in Produktion fest.** Verwende `ghcr.io/semrels/semrel:{{live.semrel.imageVersion}}-alpine` statt `latest`, damit deine Releases reproduzierbar bleiben.
   Im [Docker-Anleitung](/de/guide/docker/) findest du alle verfügbaren Tags.
 </Aside>
 
