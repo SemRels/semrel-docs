@@ -203,6 +203,49 @@ const features = [
   },
 ];
 
+const aiFeatures = [
+  {
+    icon: '🤖',
+    badge: 'MCP · Preview',
+    title: isDe ? 'semrel-mcp: Releases per KI-Agent' : 'semrel-mcp: Releases from Your AI Agent',
+    desc: isDe
+      ? 'Offizieller MCP-Server für Copilot, Claude, Cursor & Co.: Registry durchsuchen, Plugins installieren, Konfiguration validieren, doctor/lint/commitlint und Dry-Runs ausführen. Echte Releases bleiben standardmäßig gesperrt (Opt-in + Bestätigung).'
+      : 'Official MCP server for Copilot, Claude, Cursor & co.: search the registry, install plugins, validate config, run doctor/lint/commitlint and dry-runs. Real releases stay locked by default (opt-in + confirmation).',
+    href: `${prefix}/guide/ai-mcp/`,
+    cta: isDe ? 'MCP-Guide lesen →' : 'Read the MCP guide →',
+  },
+  {
+    icon: '🏗️',
+    badge: 'CI Generator',
+    title: isDe ? 'Passende CI-Pipeline per Prompt' : 'The Right CI Pipeline from a Prompt',
+    desc: isDe
+      ? 'Der MCP-Server erkennt Sprache, Forge und CI deines Repos und erzeugt eine passende .semrel.yaml plus Pipeline für GitHub Actions, GitLab CI, Gitea/Forgejo Actions, Bitbucket Pipelines, CircleCI oder als generisches Shell-Skript für jede andere CI.'
+      : 'The MCP server detects your repo\'s language, forge, and CI, then generates a matching .semrel.yaml plus a pipeline for GitHub Actions, GitLab CI, Gitea/Forgejo Actions, Bitbucket Pipelines, CircleCI, or a generic shell script for any other CI.',
+    href: `${prefix}/guide/ai-mcp/`,
+    cta: isDe ? 'Pipeline generieren →' : 'Generate a pipeline →',
+  },
+  {
+    icon: '🧠',
+    badge: isDe ? 'Neue Updater · Preview' : 'New Updaters · Preview',
+    title: isDe ? 'KI-Tooling versionieren' : 'Version Your AI Tooling',
+    desc: isDe
+      ? 'updater-ai-plugin stempelt Claude-/Copilot-/Codex-Plugins, Marketplaces, Gemini-Extensions, Agent Skills (SKILL.md) und Custom Agents. updater-mcp hält server.json-Manifeste für die MCP Registry synchron.'
+      : 'updater-ai-plugin stamps Claude/Copilot/Codex plugins, marketplaces, Gemini extensions, Agent Skills (SKILL.md), and custom agents. updater-mcp keeps server.json manifests for the MCP Registry in sync.',
+    href: `${prefix}/plugins/updaters/updater-ai-plugin/`,
+    cta: isDe ? 'AI-Updater ansehen →' : 'Explore the AI updaters →',
+  },
+  {
+    icon: '📬',
+    badge: 'Release PR · Preview',
+    title: isDe ? 'Release-PR/MR mit Bulk-Versioning' : 'Rolling Release PR/MR',
+    desc: isDe
+      ? 'Optional: Jeder Merge aktualisiert genau einen Release-PR/MR mit neu berechneter Version und Changelog. Du entscheidest per Merge, wann released wird — nativ für GitHub und GitLab.'
+      : 'Optional: every merge updates a single release PR/MR with the recalculated version and changelog. You decide when to ship by merging it — native for GitHub and GitLab.',
+    href: `${prefix}/guide/release-pr/`,
+    cta: isDe ? 'Release-PR-Modus →' : 'Release PR mode →',
+  },
+];
+
 const roadmap = [
   {
     ver: 'v0.1 – v0.10',
@@ -237,6 +280,14 @@ const roadmap = [
       : 'Sigstore Cosign v3 (--bundle), env-var interpolation, monorepo sharedPaths/ignorePaths & package-scoped commits, automatic .gitignore generation, PR/MR release comments, GHES support, and 46 official plugins.',
   },
   {
+    ver: 'v0.29',
+    status: 'active',
+    title: isDe ? 'AI-native semrel (ADR-042)' : 'AI-Native semrel (ADR-042)',
+    desc: isDe
+      ? 'semrel-mcp Server für KI-Agenten inkl. CI-Pipeline-Generator, AI-Tooling-Updater (updater-mcp, updater-ai-plugin) und optionaler Release-PR/MR-Modus für GitHub & GitLab.'
+      : 'semrel-mcp server for AI agents incl. CI pipeline generator, AI tooling updaters (updater-mcp, updater-ai-plugin), and an optional release PR/MR mode for GitHub & GitLab.',
+  },
+  {
     ver: 'v0.29+',
     status: 'active',
     title: isDe ? 'Ecosystem & Enterprise Adopter Expansion' : 'Ecosystem & Enterprise Adopter Expansion',
@@ -266,6 +317,7 @@ const roadmap = [
         <span class="sr-dot"></span>
         v0.28.3 · {isDe ? '46 Offizielle Plugins' : '46 Official Plugins'}
       </span>
+      <a href="#ai" class="sr-pill sr-pill-ai">🤖 {isDe ? 'NEU: AI-native · MCP-Server' : 'NEW: AI-native · MCP server'}</a>
       <span class="sr-pill">Go-Native · Zero Node.js</span>
       <span class="sr-pill">Cosign v3 · SBOM · SLSA L1</span>
       <span class="sr-pill">Apache 2.0 · 100% Free</span>
@@ -320,6 +372,16 @@ const roadmap = [
                 <><strong>Reproduzierbar & Air-Gap-sicher:</strong> Gepinnte SHA-256-Prüfsummen in <code>.semrel.lock</code> und <code>semrel plugin restore</code> ohne Internetzugriff im Release-Job.</>
               ) : (
                 <><strong>Reproducible & Air-Gap Ready:</strong> Pinned SHA-256 checksums in <code>.semrel.lock</code> and <code>semrel plugin restore</code> with zero outbound network calls.</>
+              )}
+            </span>
+          </li>
+          <li>
+            <span class="sr-check">✓</span>
+            <span>
+              {isDe ? (
+                <><strong>AI-native:</strong> Offizieller <a href="#ai">MCP-Server</a> für KI-Agenten, generierte CI-Pipelines, Updater für KI-Plugins &amp; Skills und optionaler Release-PR/MR-Modus.</>
+              ) : (
+                <><strong>AI-native:</strong> Official <a href="#ai">MCP server</a> for AI agents, generated CI pipelines, updaters for AI plugins &amp; skills, and an optional release PR/MR mode.</>
               )}
             </span>
           </li>
@@ -417,6 +479,105 @@ const roadmap = [
         <span class="sr-stat-val">{isDe ? '0 €' : '$0'}</span>
         <span class="sr-stat-lbl">{isDe ? 'Apache 2.0 · Keine Paywall' : 'Apache 2.0 · Zero Paywalls'}</span>
       </div>
+    </div>
+  </section>
+
+  <!-- ── AI-NATIVE SEMREL (ADR-042) ──────────────────────────── -->
+  <section class="sr-section sr-ai-shell" id="ai">
+    <div class="sr-section-header">
+      <span class="sr-kicker">{isDe ? 'NEU · AI-NATIVE' : 'NEW · AI-NATIVE'}</span>
+      <h2>
+        {isDe ? 'Releases, die dein KI-Agent versteht und bedient' : 'Releases Your AI Agent Understands and Operates'}
+      </h2>
+      <p>
+        {isDe
+          ? 'semrel bringt einen eigenen MCP-Server, Updater für KI-Artefakte und einen Release-PR-Workflow mit. Dein Agent richtet semrel ein, prüft Commits und bereitet Releases vor — du behältst die Kontrolle.'
+          : 'semrel ships its own MCP server, updaters for AI artifacts, and a release PR workflow. Your agent sets semrel up, checks commits, and prepares releases — you stay in control.'}
+      </p>
+    </div>
+
+    <div class="sr-ai-grid">
+      {aiFeatures.map((f) => (
+        <div class="sr-feature-card sr-ai-card">
+          <div class="sr-ai-card-top">
+            <span class="sr-ai-icon" aria-hidden="true">{f.icon}</span>
+            <span class="sr-feature-badge">{f.badge}</span>
+          </div>
+          <h3>{f.title}</h3>
+          <p>{f.desc}</p>
+          <a href={f.href} class="sr-card-link">{f.cta}</a>
+        </div>
+      ))}
+    </div>
+
+    <div class="sr-steps-grid sr-ai-steps">
+      <div class="sr-step-box">
+        <div class="sr-step-num">1</div>
+        <h3>{isDe ? 'MCP-Server einbinden (.vscode/mcp.json)' : 'Add the MCP server (.vscode/mcp.json)'}</h3>
+        <pre><code>{`{
+  "servers": {
+    "semrel": {
+      "type": "stdio",
+      "command": "semrel-mcp"
+    }
+  }
+}`}</code></pre>
+      </div>
+
+      <div class="sr-step-box">
+        <div class="sr-step-num">2</div>
+        <h3>{isDe ? 'Agent fragen' : 'Ask your agent'}</h3>
+        <pre><code>{isDe
+          ? `> Richte semrel für dieses Repo ein und
+  erzeuge eine GitLab-CI-Pipeline mit
+  Release-MR.
+
+✓ detect_environment      go · gitlab · gitlab-ci
+✓ semrel_config_generate  .semrel.yaml
+✓ generate_ci_pipeline    .gitlab-ci.yml
+✓ semrel_release_dry_run  v1.4.0 → v1.5.0`
+          : `> Set up semrel for this repo and
+  generate a GitLab CI pipeline with
+  a release MR.
+
+✓ detect_environment      go · gitlab · gitlab-ci
+✓ semrel_config_generate  .semrel.yaml
+✓ generate_ci_pipeline    .gitlab-ci.yml
+✓ semrel_release_dry_run  v1.4.0 → v1.5.0`}</code></pre>
+      </div>
+
+      <div class="sr-step-box">
+        <div class="sr-step-num">3</div>
+        <h3>{isDe ? 'KI-Tooling mitversionieren' : 'Version your AI tooling too'}</h3>
+        <pre><code>{`release_pr:
+  enabled: true
+
+plugins:
+  - uses: "@semrel/updater-ai-plugin"
+    phase: pre-tag
+    args:
+      formats: "claude-plugin, skill"
+  - uses: "@semrel/updater-mcp"
+    phase: pre-tag`}</code></pre>
+      </div>
+    </div>
+
+    <p class="sr-comp-disclaimer">
+      {isDe
+        ? 'ℹ️ Preview: semrel-mcp, updater-mcp, updater-ai-plugin und der Release-PR-Modus werden mit der nächsten Version veröffentlicht. Hintergrund und Entscheidungen in ADR-042.'
+        : 'ℹ️ Preview: semrel-mcp, updater-mcp, updater-ai-plugin, and release PR mode ship with the next release. Background and decisions in ADR-042.'}
+    </p>
+
+    <div class="sr-section-cta">
+      <a href={`${prefix}/guide/ai-mcp/`} class="sr-btn sr-btn-primary">
+        🤖 {isDe ? 'semrel mit KI-Agenten nutzen' : 'Use semrel with AI agents'}
+      </a>
+      <a href={`${prefix}/guide/release-pr/`} class="sr-btn sr-btn-secondary">
+        📬 {isDe ? 'Release-PR-Modus' : 'Release PR mode'}
+      </a>
+      <a href="https://github.com/SemRels/semrel-mcp" target="_blank" rel="noopener" class="sr-btn sr-btn-ghost">
+        ⭐ semrel-mcp {isDe ? 'auf GitHub' : 'on GitHub'}
+      </a>
     </div>
   </section>
 
@@ -536,6 +697,22 @@ const roadmap = [
             <td>❌</td>
             <td>❌</td>
             <td>❌</td>
+          </tr>
+          <tr>
+            <td><strong>{isDe ? 'Offizieller MCP-Server für KI-Agenten' : 'Official MCP server for AI agents'}</strong></td>
+            <td class="sr-col-highlight"><strong>✅ semrel-mcp (Preview): {isDe ? 'Registry, CLI, Config- & CI-Pipeline-Generator; Release nur per Opt-in' : 'registry, CLI, config & CI pipeline generator; release opt-in only'}</strong></td>
+            <td>❌ {isDe ? 'Kein offizieller' : 'None official'}</td>
+            <td>✅ goreleaser-mcp: {isDe ? 'Config-Prüfung, Deprecations & Docs' : 'config checks, deprecations & docs'}</td>
+            <td>❌ {isDe ? 'Kein offizieller' : 'None official'}</td>
+            <td>❌ {isDe ? 'Kein offizieller' : 'None official'}</td>
+          </tr>
+          <tr>
+            <td><strong>{isDe ? 'Rollierender Release-PR/MR' : 'Rolling release PR/MR'}</strong></td>
+            <td class="sr-col-highlight"><strong>✅ {isDe ? 'Optional (Preview): GitHub & GitLab' : 'Optional (preview): GitHub & GitLab'}</strong></td>
+            <td>❌</td>
+            <td>❌</td>
+            <td>✅ {isDe ? 'Kernworkflow (GitHub)' : 'Core workflow (GitHub)'}</td>
+            <td>{isDe ? 'release-it: ❌; Changesets: ✅ Version-PR via GitHub Action' : 'release-it: ❌; Changesets: ✅ version PR via GitHub Action'}</td>
           </tr>
           <tr>
             <td><strong>{isDe ? 'Supply-Chain Attestierung' : 'Supply-Chain Attestation'}</strong></td>

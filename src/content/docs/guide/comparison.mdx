@@ -75,6 +75,8 @@ The release automation market has several established tools. This page gives you
 | Scope-based bump rules | Native rules | Configurable release rules | Not applicable to tag input | Strategy/configuration dependent | Plugin/configuration dependent | Changeset authors select bump |
 | Multi-package / monorepo workflow | **Native workspaces; no Pro tier** | Commonly configured with community packages | GoReleaser Pro | Manifest and component strategies | Plugin/configuration dependent | Core use case |
 | Extension model | **Standalone executables in any language** | JavaScript plugins | GoReleaser configuration and Go extensions | Built-in release strategies | JavaScript plugins | Changesets packages and configuration |
+| Rolling release PR/MR | Optional [release PR mode](/guide/release-pr/) (preview), GitHub and GitLab | No | No | Core workflow (GitHub) | No | Version PR via the Changesets GitHub Action |
+| Official MCP server for AI agents | **[semrel-mcp](/guide/ai-mcp/) (preview): registry, CLI, config and CI pipeline generation; releases opt-in only** | None official | [goreleaser-mcp](https://github.com/goreleaser/mcp): config checks, deprecation fixes, embedded docs | None official | None official | None official |
 
   </TabItem>
   <TabItem label="Security">

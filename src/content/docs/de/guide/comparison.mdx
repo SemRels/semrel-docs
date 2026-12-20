@@ -75,6 +75,8 @@ Der Markt für Release-Automatisierung bietet mehrere etablierte Tools. Diese Se
 | Scope-basierte Bump-Regeln | Nativ | Konfigurierbare Release-Regeln | Für Tag-Eingabe nicht relevant | Abhängig von Strategie/Konfiguration | Abhängig von Plugin/Konfiguration | Bump wird in Changeset-Datei angegeben |
 | Multi-Package-/Monorepo-Workflow | **Native Workspaces; kein Pro-Tarif** | Häufig über Community-Pakete konfiguriert | GoReleaser Pro | Manifest- und Component-Strategien | Abhängig von Plugin/Konfiguration | Kernanwendungsfall |
 | Erweiterungsmodell | **Ausführbare Plugins in beliebiger Sprache** | JavaScript-Plugins | GoReleaser-Konfiguration und Go-Erweiterungen | Eingebaute Release-Strategien | JavaScript-Plugins | Changesets-Pakete und Konfiguration |
+| Rollierender Release-PR/MR | Optionaler [Release-PR-Modus](/de/guide/release-pr/) (Preview), GitHub und GitLab | Nein | Nein | Kernworkflow (GitHub) | Nein | Version-PR über die Changesets GitHub Action |
+| Offizieller MCP-Server für KI-Agenten | **[semrel-mcp](/de/guide/ai-mcp/) (Preview): Registry, CLI, Config- und CI-Pipeline-Generierung; Releases nur per Opt-in** | Kein offizieller | [goreleaser-mcp](https://github.com/goreleaser/mcp): Config-Prüfung, Deprecation-Fixes, eingebettete Docs | Kein offizieller | Kein offizieller | Kein offizieller |
 
   </TabItem>
   <TabItem label="Sicherheit">

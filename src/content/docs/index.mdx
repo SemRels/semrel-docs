@@ -1,6 +1,6 @@
 ---
 title: semrel — Semantic Release Automation Without Node.js (Alternative to semantic-release)
-description: semrel is the open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, GoReleaser, and release-please. Single binary, Conventional Commits, SemVer, 46 plugins, monorepo-ready, air-gap safe.
+description: semrel is the open-source, zero-dependency semantic release automation tool written in Go — the fast, supply-chain secure alternative to semantic-release, GoReleaser, and release-please. Single binary, Conventional Commits, SemVer, 46 plugins, monorepo-ready, air-gap safe, and AI-native with an official MCP server.
 template: doc
 tableOfContents: false
 hero:
@@ -57,7 +57,7 @@ head:
             "name": "How does semrel compare to GoReleaser and release-please?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GoReleaser OSS requires manual git tags and charges $3,300/yr for GoReleaser Pro features, whereas semrel automatically computes the next SemVer version from Conventional Commits and includes monorepo workspaces, Linux packaging (.deb/.rpm/.apk via packager-nfpm), and enterprise GHES support 100% free under Apache 2.0. Compared to release-please, semrel requires no intermediate Release PRs and supports 46 standalone plugins in any language."
+              "text": "GoReleaser OSS requires manual git tags and charges $3,300/yr for GoReleaser Pro features, whereas semrel automatically computes the next SemVer version from Conventional Commits and includes monorepo workspaces, Linux packaging (.deb/.rpm/.apk via packager-nfpm), and enterprise GHES support 100% free under Apache 2.0. Compared to release-please, semrel releases directly from CI by default; an intermediate release PR/MR is optional (release PR mode, GitHub and GitLab), and semrel supports 46 standalone plugins in any language."
             }
           },
           {
@@ -82,6 +82,14 @@ head:
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Yes. semrel supports both independent per-package versioning and lockstep monorepo workspaces via semrel workspace release, complete with topological dependency ordering, sharedPaths/ignorePaths filtering, and 15 official manifest updaters (Go, npm, Cargo/Rust, Python/PyPI, Maven, Gradle, NuGet/.NET, Composer/PHP, Dart/Flutter, Zig, Docker, Helm, Terraform, Homebrew, and regex replace)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does semrel support AI agents and MCP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. semrel-mcp is the official Model Context Protocol (MCP) server for semrel. It lets AI agents such as GitHub Copilot, Claude, and Cursor search the plugin registry, install plugins, validate configuration, run doctor, lint, commitlint, and dry-runs, and generate a .semrel.yaml plus a CI pipeline for GitHub Actions, GitLab CI, Gitea/Forgejo, Bitbucket, CircleCI, or a generic shell script. Real releases are disabled by default and require an explicit opt-in. The updaters updater-ai-plugin and updater-mcp version AI tooling such as Claude/Copilot/Codex plugins, Agent Skills, custom agents, and MCP server.json manifests. These features are in preview."
             }
           },
           {
