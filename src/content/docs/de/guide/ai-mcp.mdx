@@ -12,8 +12,8 @@ import Live from '../../../../components/Live.astro';
   `semrel-mcp` ist Teil der Initiative *AI-native semrel*
   ([ADR-042](https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-042-ai-native-semrel.md)). Das neueste Release ist
   [v<Live k="mcp.version" />](https://github.com/SemRels/semrel-mcp/releases/latest) mit vorgebauten Binaries und dem
-  Container-Image `ghcr.io/semrels/semrel-mcp`. Pipelines im [Release-PR](/de/guide/release-pr/)-Modus sind noch
-  eine Vorschau und erfordern ein kommendes semrel-Release.
+  Container-Image `ghcr.io/semrels/semrel-mcp`. Pipelines im [Release-PR](/de/guide/release-pr/)-Modus erfordern
+  semrel v0.32.0 oder neuer.
 </Aside>
 
 [`semrel-mcp`](https://github.com/SemRels/semrel-mcp) ist ein [Model-Context-Protocol](https://modelcontextprotocol.io)-Server
@@ -24,7 +24,7 @@ semrel bietet. Statt CLI-Flags und Konfigurationsschlüssel zu raten, kann ein A
 - die semrel-CLI sicher ausführen (Dry-Run-Releases, Commit-Linting, Doctor, Changelog, Konfigurationsprüfung, Plugin-Installation),
 - anhand der erkannten Ökosysteme eine gültige `.semrel.yaml` erstellen,
 - einsatzbereite CI-Pipelines für GitHub Actions, GitLab CI, Gitea Actions, Bitbucket Pipelines, CircleCI
-  oder beliebige Runner erzeugen – im klassischen oder im (Vorschau-)[Release-PR](/de/guide/release-pr/)-Modus.
+  oder beliebige Runner erzeugen – im klassischen oder im [Release-PR](/de/guide/release-pr/)-Modus.
 
 Es ist ein separates Go-Binary auf Basis des offiziellen
 [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk), damit die semrel-Kern-CLI frei von
@@ -186,7 +186,7 @@ nutzt `--output json`, wo semrel das unterstützt, und liefert stdout, stderr un
 
 `generate_ci_pipeline` unterstützt die Plattformen `github-actions`, `gitlab-ci`, `gitea-actions`,
 `bitbucket-pipelines`, `circleci` und `generic` sowie die Modi `release` (Release bei jedem Push auf einen
-Release-Branch, Standard) und `release-pr` (fortlaufender [Release PR](/de/guide/release-pr/), Vorschau; benötigt ein kommendes semrel-Release und
+Release-Branch, Standard) und `release-pr` (fortlaufender [Release PR](/de/guide/release-pr/); benötigt semrel v0.32.0 oder neuer und
 `@semrel/provider-github` oder `@semrel/provider-gitlab`). Erzeugte Pipelines folgen den semrel-Best-Practices:
 
 - vollständige Git-Historie abrufen,
