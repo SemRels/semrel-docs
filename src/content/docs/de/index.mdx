@@ -57,7 +57,7 @@ head:
             "name": "Wie unterscheidet sich semrel von GoReleaser und release-please?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "GoReleaser OSS setzt manuelle Git-Tags voraus und verlangt für Pro-Features 3.300 $/Jahr. semrel berechnet die nächste SemVer-Version automatisch aus Conventional Commits und bietet Monorepo-Workspaces, Linux-Packaging (.deb/.rpm/.apk via packager-nfpm) und GitHub Enterprise Server (GHES) zu 100 % kostenlos unter Apache 2.0. Im Vergleich zu release-please released semrel standardmäßig direkt aus der CI; ein Zwischen-Release-PR/MR wird optional (Release-PR-Modus für GitHub und GitLab, Vorschau für ein kommendes semrel-Release), und semrel unterstützt {{live.plugins.total}} eigenständige Plugins."
+              "text": "GoReleaser OSS setzt manuelle Git-Tags voraus und verlangt für Pro-Features 3.300 $/Jahr. semrel berechnet die nächste SemVer-Version automatisch aus Conventional Commits und bietet Monorepo-Workspaces, Linux-Packaging (.deb/.rpm/.apk via packager-nfpm) und GitHub Enterprise Server (GHES) zu 100 % kostenlos unter Apache 2.0. Im Vergleich zu release-please released semrel standardmäßig direkt aus der CI; ein Zwischen-Release-PR/MR ist optional (Release-PR-Modus für GitHub und GitLab, verfügbar seit semrel v0.32.0), und semrel unterstützt {{live.plugins.total}} eigenständige Plugins."
             }
           },
           {
@@ -89,7 +89,7 @@ head:
             "name": "Unterstützt semrel KI-Agenten und MCP?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Ja. semrel-mcp ist der offizielle Model-Context-Protocol-(MCP)-Server für semrel. KI-Agenten wie GitHub Copilot, Claude oder Cursor können damit die Plugin-Registry durchsuchen, Plugins installieren, die Konfiguration validieren, doctor, lint, commitlint und Dry-Runs ausführen sowie eine .semrel.yaml samt CI-Pipeline für GitHub Actions, GitLab CI, Gitea/Forgejo, Bitbucket, CircleCI oder als generisches Shell-Skript erzeugen. Echte Releases sind standardmäßig deaktiviert und erfordern ein explizites Opt-in. Die Updater updater-ai-plugin und updater-mcp versionieren KI-Tooling wie Claude-/Copilot-/Codex-Plugins, Agent Skills, Custom Agents und MCP-server.json-Manifeste. semrel-mcp (v{{live.mcp.version}}), updater-ai-plugin und updater-mcp sind veröffentlicht; der optionale Release-PR/MR-Modus ist in der Vorschau und erfordert ein kommendes semrel-Release."
+              "text": "Ja. semrel-mcp ist der offizielle Model-Context-Protocol-(MCP)-Server für semrel. KI-Agenten wie GitHub Copilot, Claude oder Cursor können damit die Plugin-Registry durchsuchen, Plugins installieren, die Konfiguration validieren, doctor, lint, commitlint und Dry-Runs ausführen sowie eine .semrel.yaml samt CI-Pipeline für GitHub Actions, GitLab CI, Gitea/Forgejo, Bitbucket, CircleCI oder als generisches Shell-Skript erzeugen. Echte Releases sind standardmäßig deaktiviert und erfordern ein explizites Opt-in. Die Updater updater-ai-plugin und updater-mcp versionieren KI-Tooling wie Claude-/Copilot-/Codex-Plugins, Agent Skills, Custom Agents und MCP-server.json-Manifeste. semrel-mcp (v{{live.mcp.version}}), updater-ai-plugin und updater-mcp sind veröffentlicht, und der optionale Release-PR/MR-Modus ist seit semrel v0.32.0 verfügbar."
             }
           },
           {

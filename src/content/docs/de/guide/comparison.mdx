@@ -76,7 +76,7 @@ Der Markt für Release-Automatisierung bietet mehrere etablierte Tools. Diese Se
 | Scope-basierte Bump-Regeln | Nativ | Konfigurierbare Release-Regeln | Für Tag-Eingabe nicht relevant | Abhängig von Strategie/Konfiguration | Abhängig von Plugin/Konfiguration | Bump wird in Changeset-Datei angegeben |
 | Multi-Package-/Monorepo-Workflow | **Native Workspaces; kein Pro-Tarif** | Häufig über Community-Pakete konfiguriert | GoReleaser Pro | Manifest- und Component-Strategien | Abhängig von Plugin/Konfiguration | Kernanwendungsfall |
 | Erweiterungsmodell | **Ausführbare Plugins in beliebiger Sprache** | JavaScript-Plugins | GoReleaser-Konfiguration und Go-Erweiterungen | Eingebaute Release-Strategien | JavaScript-Plugins | Changesets-Pakete und Konfiguration |
-| Rollierender Release-PR/MR | Optionaler [Release-PR-Modus](/de/guide/release-pr/) (Vorschau, erfordert ein kommendes semrel-Release), GitHub und GitLab | Nein | Nein | Kernworkflow (GitHub) | Nein | Version-PR über die Changesets GitHub Action |
+| Rollierender Release-PR/MR | Optionaler [Release-PR-Modus](/de/guide/release-pr/) (seit v0.32.0), GitHub und GitLab | Nein | Nein | Kernworkflow (GitHub) | Nein | Version-PR über die Changesets GitHub Action |
 | Offizieller MCP-Server für KI-Agenten | **[semrel-mcp](/de/guide/ai-mcp/) v{live.mcp.version}: Registry, CLI, Config- und CI-Pipeline-Generierung; Releases nur per Opt-in** | Kein offizieller | [goreleaser-mcp](https://github.com/goreleaser/mcp): Config-Prüfung, Deprecation-Fixes, eingebettete Docs | Kein offizieller | Kein offizieller | Kein offizieller |
 
   </TabItem>
@@ -257,13 +257,13 @@ Die ausführliche Schritt-für-Schritt-Migrationsanleitung findest du unter [Von
 | Frage | semrel | release-please |
 |---|---|---|
 | **Vollautomatisch (kein PR-Gate)** | ✅ | ❌ PR erforderlich |
-| **Fortlaufender Release-PR (optional)** | 🔜 [Release-PR-Modus](/de/guide/release-pr/) (Vorschau, kommendes semrel-Release) — GitHub und GitLab | ✅ GitHub |
+| **Fortlaufender Release-PR (optional)** | ✅ [Release-PR-Modus](/de/guide/release-pr/) (seit v0.32.0) — GitHub und GitLab | ✅ GitHub |
 | **Conventional Commits** | ✅ | ✅ |
 | **Forge-Integration** | ✅ GitHub, GitLab, Gitea/Forgejo, Bitbucket und plain Git | Auf GitHub ausgerichteter Workflow |
 | **Erweiterungsmodell** | ✅ Externe ausführbare Plugins | Eingebaute Release-Strategien und Component-Manifeste |
 | **Node.js-Abhängigkeit** | ❌ Keine | ✅ Erforderlich |
 
-Wähle release-please, wenn dein Team eine menschliche Freigabe vor jedem Release benötigt und nur GitHub nutzt. Wähle semrel für vollständig automatisierte CI-Releases oder Nicht-GitHub-Forges – oder aktiviere den [Release-PR-Modus](/de/guide/release-pr/) von semrel (verfügbar ab dem nächsten semrel-Release), um dasselbe Review-Gate mit semrel-Plugins auf GitHub und GitLab zu erhalten.
+Wähle release-please, wenn dein Team eine menschliche Freigabe vor jedem Release benötigt und nur GitHub nutzt. Wähle semrel für vollständig automatisierte CI-Releases oder Nicht-GitHub-Forges – oder aktiviere den [Release-PR-Modus](/de/guide/release-pr/) von semrel (verfügbar seit semrel v0.32.0), um dasselbe Review-Gate mit semrel-Plugins auf GitHub und GitLab zu erhalten.
 
 Die ausführliche Schritt-für-Schritt-Migrationsanleitung findest du unter [Von release-please zu semrel](/de/plugins/migrations/release-please/).
 

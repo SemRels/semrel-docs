@@ -12,8 +12,8 @@ import Live from '../../../components/Live.astro';
   `semrel-mcp` is part of the *AI-native semrel* initiative
   ([ADR-042](https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-042-ai-native-semrel.md)). The latest release is
   [v<Live k="mcp.version" />](https://github.com/SemRels/semrel-mcp/releases/latest) with pre-built binaries and the
-  container image `ghcr.io/semrels/semrel-mcp`. Generating pipelines in [release-PR](/guide/release-pr/) mode is
-  still in preview and requires an upcoming semrel release.
+  container image `ghcr.io/semrels/semrel-mcp`. Pipelines in [release-PR](/guide/release-pr/) mode require
+  semrel v0.32.0 or later.
 </Aside>
 
 [`semrel-mcp`](https://github.com/SemRels/semrel-mcp) is a [Model Context Protocol](https://modelcontextprotocol.io)
@@ -24,7 +24,7 @@ semrel. Instead of guessing CLI flags and configuration keys, an agent can:
 - run the semrel CLI safely (dry-run releases, commit linting, doctor, changelog, config validation, plugin install),
 - author a valid `.semrel.yaml` based on the detected ecosystems,
 - generate ready-to-commit CI pipelines for GitHub Actions, GitLab CI, Gitea Actions, Bitbucket Pipelines,
-  CircleCI or any generic runner — in classic or (preview) [release-PR](/guide/release-pr/) mode.
+  CircleCI or any generic runner — in classic or [release-PR](/guide/release-pr/) mode.
 
 It is a separate Go binary built on the official
 [MCP Go SDK](https://github.com/modelcontextprotocol/go-sdk), so the core semrel CLI stays free of AI
@@ -186,7 +186,7 @@ semrel supports it and returns stdout, stderr and the exit code as structured ou
 
 `generate_ci_pipeline` supports the platforms `github-actions`, `gitlab-ci`, `gitea-actions`,
 `bitbucket-pipelines`, `circleci` and `generic`, and the modes `release` (release on every push to a release
-branch, default) and `release-pr` (rolling [release PR](/guide/release-pr/), preview; requires an upcoming semrel release and
+branch, default) and `release-pr` (rolling [release PR](/guide/release-pr/); requires semrel v0.32.0 or later and
 `@semrel/provider-github` or `@semrel/provider-gitlab`). Generated pipelines follow semrel best practices:
 
 - fetch the full git history,

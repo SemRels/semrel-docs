@@ -76,7 +76,7 @@ The release automation market has several established tools. This page gives you
 | Scope-based bump rules | Native rules | Configurable release rules | Not applicable to tag input | Strategy/configuration dependent | Plugin/configuration dependent | Changeset authors select bump |
 | Multi-package / monorepo workflow | **Native workspaces; no Pro tier** | Commonly configured with community packages | GoReleaser Pro | Manifest and component strategies | Plugin/configuration dependent | Core use case |
 | Extension model | **Standalone executables in any language** | JavaScript plugins | GoReleaser configuration and Go extensions | Built-in release strategies | JavaScript plugins | Changesets packages and configuration |
-| Rolling release PR/MR | Optional [release PR mode](/guide/release-pr/) (preview, requires an upcoming semrel release), GitHub and GitLab | No | No | Core workflow (GitHub) | No | Version PR via the Changesets GitHub Action |
+| Rolling release PR/MR | Optional [release PR mode](/guide/release-pr/) (since v0.32.0), GitHub and GitLab | No | No | Core workflow (GitHub) | No | Version PR via the Changesets GitHub Action |
 | Official MCP server for AI agents | **[semrel-mcp](/guide/ai-mcp/) v{live.mcp.version}: registry, CLI, config and CI pipeline generation; releases opt-in only** | None official | [goreleaser-mcp](https://github.com/goreleaser/mcp): config checks, deprecation fixes, embedded docs | None official | None official | None official |
 
   </TabItem>
@@ -257,13 +257,13 @@ For a step-by-step migration guide, see [From goreleaser to semrel](/plugins/mig
 | Concern | semrel | release-please |
 |---|---|---|
 | **Fully automated (no PR gate)** | ✅ | ❌ PR required |
-| **Rolling release PR (opt-in)** | 🔜 [Release PR mode](/guide/release-pr/) (preview, upcoming semrel release) — GitHub and GitLab | ✅ GitHub |
+| **Rolling release PR (opt-in)** | ✅ [Release PR mode](/guide/release-pr/) (since v0.32.0) — GitHub and GitLab | ✅ GitHub |
 | **Conventional Commits** | ✅ | ✅ |
 | **Forge integration** | ✅ GitHub, GitLab, Gitea/Forgejo, Bitbucket, and plain Git providers | GitHub-focused workflow |
 | **Extension model** | ✅ External executable plugins | Built-in release strategies and component manifests |
 | **Node.js dependency** | ❌ None | ✅ Required |
 
-Choose release-please if your team requires human sign-off before every release and you only use GitHub. Choose semrel for fully hands-off CI releases or non-GitHub forges — or enable semrel's [release PR mode](/guide/release-pr/) (available from the next semrel release) to get the same review gate with semrel's plugins on GitHub and GitLab.
+Choose release-please if your team requires human sign-off before every release and you only use GitHub. Choose semrel for fully hands-off CI releases or non-GitHub forges — or enable semrel's [release PR mode](/guide/release-pr/) (available since semrel v0.32.0) to get the same review gate with semrel's plugins on GitHub and GitLab.
 
 For a step-by-step migration guide, see [From release-please to semrel](/plugins/migrations/release-please/).
 

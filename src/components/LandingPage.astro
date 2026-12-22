@@ -265,11 +265,11 @@ const aiFeatures = [
   },
   {
     icon: '📬',
-    badge: isDe ? 'Release PR · Vorschau' : 'Release PR · Preview',
+    badge: isDe ? 'Release PR · Neu in v0.32' : 'Release PR · New in v0.32',
     title: isDe ? 'Release-PR/MR mit Bulk-Versioning' : 'Rolling Release PR/MR',
     desc: isDe
-      ? 'Optional: Jeder Merge aktualisiert genau einen Release-PR/MR mit neu berechneter Version und Changelog. Du entscheidest per Merge, wann released wird — nativ für GitHub und GitLab. Erfordert ein kommendes semrel-Release.'
-      : 'Optional: every merge updates a single release PR/MR with the recalculated version and changelog. You decide when to ship by merging it — native for GitHub and GitLab. Requires an upcoming semrel release.',
+      ? 'Optional: Jeder Merge aktualisiert genau einen Release-PR/MR mit neu berechneter Version und Changelog. Du entscheidest per Merge, wann released wird — nativ für GitHub und GitLab. Verfügbar seit semrel v0.32.0.'
+      : 'Optional: every merge updates a single release PR/MR with the recalculated version and changelog. You decide when to ship by merging it — native for GitHub and GitLab. Available since semrel v0.32.0.',
     href: `${prefix}/guide/release-pr/`,
     cta: isDe ? 'Release-PR-Modus →' : 'Release PR mode →',
   },
@@ -309,7 +309,7 @@ const roadmap = [
       : 'Sigstore Cosign v3 (--bundle), env-var interpolation, monorepo sharedPaths/ignorePaths & package-scoped commits, automatic .gitignore generation, PR/MR release comments, GHES support, and 46 official plugins.',
   },
   {
-    ver: `v0.29 – v${semrelVersion}`,
+    ver: 'v0.29 – v0.31',
     status: 'shipped',
     title: isDe ? 'Plugin-Dry-Runs, Update-Hinweise & AI-Release-Notes' : 'Plugin Dry-Runs, Update Notices & AI Release Notes',
     desc: isDe
@@ -325,12 +325,12 @@ const roadmap = [
       : 'semrel-mcp server for AI agents incl. CI pipeline generator (binaries + ghcr.io/semrels/semrel-mcp), plus the AI tooling updaters updater-mcp and updater-ai-plugin in the registry.',
   },
   {
-    ver: isDe ? 'Nächstes Release' : 'Next release',
-    status: 'active',
+    ver: 'v0.32.0',
+    status: 'shipped',
     title: isDe ? 'Release-PR/MR-Modus (ADR-042)' : 'Release PR/MR Mode (ADR-042)',
     desc: isDe
-      ? 'Optionaler rollierender Release-PR (GitHub) bzw. Release-MR (GitLab) mit semrel release-pr — in Review, erscheint mit dem nächsten semrel-Release.'
-      : 'Optional rolling release PR (GitHub) / MR (GitLab) via semrel release-pr — in review, ships with the next semrel release.',
+      ? 'Optionaler rollierender Release-PR (GitHub) bzw. Release-MR (GitLab) mit semrel release-pr — veröffentlicht in semrel v0.32.0 (provider-github ab v0.8.0, provider-gitlab ab v0.10.0).'
+      : 'Optional rolling release PR (GitHub) / MR (GitLab) via semrel release-pr — shipped in semrel v0.32.0 (provider-github v0.8.0+, provider-gitlab v0.10.0+).',
   },
   {
     ver: `v${live.semrel.minor}+`,
@@ -424,9 +424,9 @@ const roadmap = [
             <span class="sr-check">✓</span>
             <span>
               {isDe ? (
-                <><strong>AI-native:</strong> Offizieller <a href="#ai">MCP-Server</a> für KI-Agenten, generierte CI-Pipelines und Updater für KI-Plugins &amp; Skills — Release-PR/MR-Modus folgt mit dem nächsten Release.</>
+                <><strong>AI-native:</strong> Offizieller <a href="#ai">MCP-Server</a> für KI-Agenten, generierte CI-Pipelines und Updater für KI-Plugins &amp; Skills sowie optionaler Release-PR/MR-Modus.</>
               ) : (
-                <><strong>AI-native:</strong> Official <a href="#ai">MCP server</a> for AI agents, generated CI pipelines, and updaters for AI plugins &amp; skills — release PR/MR mode follows with the next release.</>
+                <><strong>AI-native:</strong> Official <a href="#ai">MCP server</a> for AI agents, generated CI pipelines, and updaters for AI plugins &amp; skills, plus an optional release PR/MR mode.</>
               )}
             </span>
           </li>
@@ -606,8 +606,8 @@ const roadmap = [
 
     <p class="sr-comp-disclaimer">
       {isDe
-        ? `ℹ️ Verfügbar: semrel-mcp v${live.mcp.version} (Binaries & ghcr.io/semrels/semrel-mcp), @semrel/updater-mcp und @semrel/updater-ai-plugin. Vorschau: Der Release-PR-Modus erfordert ein kommendes semrel-Release. Hintergrund und Entscheidungen in ADR-042.`
-        : `ℹ️ Available now: semrel-mcp v${live.mcp.version} (binaries & ghcr.io/semrels/semrel-mcp), @semrel/updater-mcp, and @semrel/updater-ai-plugin. Preview: release PR mode requires an upcoming semrel release. Background and decisions in ADR-042.`}
+        ? `ℹ️ Verfügbar: semrel-mcp v${live.mcp.version} (Binaries & ghcr.io/semrels/semrel-mcp), @semrel/updater-mcp und @semrel/updater-ai-plugin sowie der Release-PR-Modus (seit semrel v0.32.0). Hintergrund und Entscheidungen in ADR-042.`
+        : `ℹ️ Available now: semrel-mcp v${live.mcp.version} (binaries & ghcr.io/semrels/semrel-mcp), @semrel/updater-mcp, @semrel/updater-ai-plugin, and release PR mode (since semrel v0.32.0). Background and decisions in ADR-042.`}
     </p>
 
     <div class="sr-section-cta">
@@ -615,7 +615,7 @@ const roadmap = [
         🤖 {isDe ? 'semrel mit KI-Agenten nutzen' : 'Use semrel with AI agents'}
       </a>
       <a href={`${prefix}/guide/release-pr/`} class="sr-btn sr-btn-secondary">
-        📬 {isDe ? 'Release-PR-Modus (Vorschau)' : 'Release PR mode (preview)'}
+        📬 {isDe ? 'Release-PR-Modus' : 'Release PR mode'}
       </a>
       <a href="https://github.com/SemRels/semrel-mcp" target="_blank" rel="noopener" class="sr-btn sr-btn-ghost">
         ⭐ semrel-mcp {isDe ? 'auf GitHub' : 'on GitHub'}
@@ -750,7 +750,7 @@ const roadmap = [
           </tr>
           <tr>
             <td><strong>{isDe ? 'Rollierender Release-PR/MR' : 'Rolling release PR/MR'}</strong></td>
-            <td class="sr-col-highlight"><strong>🔜 {isDe ? 'Optional (Vorschau, kommendes Release): GitHub & GitLab' : 'Optional (preview, upcoming release): GitHub & GitLab'}</strong></td>
+            <td class="sr-col-highlight"><strong>✅ {isDe ? 'Optional (seit v0.32.0): GitHub & GitLab' : 'Optional (since v0.32.0): GitHub & GitLab'}</strong></td>
             <td>❌</td>
             <td>❌</td>
             <td>✅ {isDe ? 'Kernworkflow (GitHub)' : 'Core workflow (GitHub)'}</td>
