@@ -15,8 +15,6 @@ Edits are surgical: only the bytes of the version value change. JSON key order, 
 
 ## Installation
 
-### Binary
-
 ```bash
 semrel plugin install @semrel/updater-ai-plugin
 ```
@@ -25,22 +23,6 @@ semrel plugin install @semrel/updater-ai-plugin
 
 ```bash
 go install github.com/SemRels/updater-ai-plugin/cmd/plugin@latest
-```
-
-### Docker
-
-Pre-built, signed multi-platform images (linux/amd64, linux/arm64) are published on every release:
-
-```bash
-docker pull ghcr.io/semrels/updater-ai-plugin:latest
-```
-
-Verify the image signature with cosign:
-
-```bash
-cosign verify ghcr.io/semrels/updater-ai-plugin:latest \
-  --certificate-identity-regexp 'https://github.com/SemRels/updater-ai-plugin/.github/workflows/container.yml.*' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 ## Configuration

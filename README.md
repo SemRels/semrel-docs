@@ -78,6 +78,17 @@ gh api repos/SemRels/semrel-docs/dispatches -f event_type=semrel-release \
 
 The payload is informational; every rebuild fetches all live data.
 
+The GitHub Star link fetches the public count from the semrel Registry API
+on load. It counts up to that value unless the visitor prefers reduced motion.
+The link still works if the count is unavailable and does not contact GitHub
+directly before a visitor follows it.
+
+For acquisition reporting, Search Console measures organic visibility and
+GA4's consent-gated `cli_release_outbound_click` measures visits from the Docs
+to GitHub Releases. Neither counts downloads. Use the core repository's
+[Download baseline workflow](https://github.com/SemRels/semrel/actions/workflows/download-baseline.yml)
+for actual GitHub binary-asset counts and separate Registry plugin counters.
+
 ## Learn More
 
 - [Astro Documentation](https://docs.astro.build)
