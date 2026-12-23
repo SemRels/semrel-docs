@@ -11,6 +11,8 @@ Documentation & website for semrel built with Astro and Starlight.
 
 ## Development
 
+Use Node.js 26 to match the GitHub Pages build. CI also checks Node.js 24.
+
 ```bash
 npm install
 npm run dev
