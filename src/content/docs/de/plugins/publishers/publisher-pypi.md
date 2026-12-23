@@ -9,29 +9,11 @@ Baut Python-Source- und Wheel-Distributionen mit `python -m build` und lädt die
 
 ## Installation
 
-### Binärdatei
-
 ```bash
 semrel plugin install @semrel/publisher-pypi
 ```
 
 `semrel plugin install` lädt die Binärdatei nach `.semrel/plugins/` herunter und aktualisiert `.semrel.lock`. Committe `.semrel.lock`, um die Version für dein Team festzuschreiben.
-
-### Docker
-
-Vorgefertigte, signierte Multi-Plattform-Images (`linux/amd64`, `linux/arm64`) werden bei jedem Release veröffentlicht:
-
-```bash
-docker pull ghcr.io/semrels/publisher-pypi:latest
-```
-
-Überprüfe die Image-Signatur mit cosign:
-
-```bash
-cosign verify ghcr.io/semrels/publisher-pypi:latest \
-  --certificate-identity-regexp 'https://github.com/SemRels/publisher-pypi/.github/workflows/release.yml.*' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
 
 ## Konfiguration
 

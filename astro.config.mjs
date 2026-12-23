@@ -90,6 +90,7 @@ export default defineConfig({
       components: {
         Head: './src/components/SeoHead.astro',
         Footer: './src/components/CookieFooter.astro',
+        Header: './src/components/StarHeader.astro',
       },
       description: 'semrel — automated semantic versioning and release management for Go projects. Plugin-based, monorepo-ready, supply-chain secure.',
       defaultLocale: 'root',
@@ -269,7 +270,6 @@ export default defineConfig({
       },
       social: [
         { icon: 'discord', label: 'Discord', href: 'https://discord.gg/w8zTm2r3jg' },
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/SemRels/semrel' },
         { icon: 'external', label: 'Registry', href: 'https://registry.semrel.io' },
       ],
       sidebar: [

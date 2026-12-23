@@ -9,29 +9,11 @@ Ersetzt reguläre Ausdrücke oder wörtlichen Text in beliebigen Projektdateien.
 
 ## Installation
 
-### Binärdatei
-
 ```bash
 semrel plugin install @semrel/updater-replace
 ```
 
 `semrel plugin install` lädt die Binärdatei nach `.semrel/plugins/` herunter und aktualisiert `.semrel.lock`. Committe `.semrel.lock`, um die Version für dein Team festzuschreiben.
-
-### Docker
-
-Vorgefertigte, signierte Multi-Plattform-Images (linux/amd64, linux/arm64) werden bei jedem Release veröffentlicht:
-
-```bash
-docker pull ghcr.io/semrels/updater-replace:latest
-```
-
-Prüfe die Image-Signatur mit cosign:
-
-```bash
-cosign verify ghcr.io/semrels/updater-replace:latest \
-  --certificate-identity-regexp 'https://github.com/SemRels/updater-replace/.github/workflows/release.yml.*' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-```
 
 ## Konfiguration
 

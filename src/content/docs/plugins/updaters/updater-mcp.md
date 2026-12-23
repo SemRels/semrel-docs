@@ -15,8 +15,6 @@ For agent plugins, marketplaces, extensions and skills, use [`@semrel/updater-ai
 
 ## Installation
 
-### Binary
-
 ```bash
 semrel plugin install @semrel/updater-mcp
 ```
@@ -25,22 +23,6 @@ semrel plugin install @semrel/updater-mcp
 
 ```bash
 go install github.com/SemRels/updater-mcp/cmd/plugin@latest
-```
-
-### Docker
-
-Pre-built, signed multi-platform images (linux/amd64, linux/arm64) are published on every release:
-
-```bash
-docker pull ghcr.io/semrels/updater-mcp:latest
-```
-
-Verify the image signature with cosign:
-
-```bash
-cosign verify ghcr.io/semrels/updater-mcp:latest \
-  --certificate-identity-regexp 'https://github.com/SemRels/updater-mcp/.github/workflows/container.yml.*' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 ## Configuration
