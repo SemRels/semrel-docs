@@ -654,11 +654,11 @@ const roadmap = [
         <tbody>
           <tr>
             <td><strong>{isDe ? 'Runtime / Implementierung' : 'Runtime / Implementation'}</strong></td>
-            <td class="sr-col-highlight"><strong>Go-Binärdatei</strong></td>
-            <td>Node.js-Paket</td>
-            <td>Go-Binärdatei</td>
-            <td>Node.js-Paket / GitHub Action</td>
-            <td>Node.js CLI / Workspace-Pakete</td>
+            <td class="sr-col-highlight"><strong>{isDe ? 'Go-Binärdatei' : 'Go binary'}</strong></td>
+            <td>{isDe ? 'Node.js-Paket' : 'Node.js package'}</td>
+            <td>{isDe ? 'Go-Binärdatei' : 'Go binary'}</td>
+            <td>{isDe ? 'Node.js-Paket / GitHub Action' : 'Node.js package / GitHub Action'}</td>
+            <td>{isDe ? 'Node.js CLI / Workspace-Pakete' : 'Node.js CLI / workspace packages'}</td>
           </tr>
           <tr>
             <td><strong>{isDe ? 'Auto-SemVer aus Commits' : 'Auto SemVer from Commits'}</strong></td>
@@ -687,7 +687,7 @@ const roadmap = [
           <tr>
             <td><strong>{isDe ? 'Plugin-Erweiterbarkeit' : 'Plugin extensibility'}</strong></td>
             <td class="sr-col-highlight"><strong>{isDe ? 'Eigenständige Programme in beliebiger Sprache' : 'Standalone executables in any language'}</strong></td>
-            <td>JavaScript-Plugins</td>
+            <td>{isDe ? 'JavaScript-Plugins' : 'JavaScript plugins'}</td>
             <td>{isDe ? 'Konfiguration und Go-Erweiterungen' : 'Configuration and Go extensions'}</td>
             <td>{isDe ? 'Eingebaute Strategien' : 'Built-in strategies'}</td>
             <td>{isDe ? 'JavaScript-Plugins / Workspace-Pakete' : 'JavaScript plugins / workspace packages'}</td>
@@ -734,7 +734,7 @@ const roadmap = [
           </tr>
           <tr>
             <td><strong>{isDe ? 'AI-Disclosure & Contributor MVP' : 'AI Disclosure & Contributor MVP'}</strong></td>
-            <td class="sr-col-highlight"><strong>✅ 🤖 AI-Badges + 🏆 Release MVP + First-Timers</strong></td>
+            <td class="sr-col-highlight"><strong>✅ 🤖 {isDe ? 'AI-Badges' : 'AI badges'} + 🏆 Release MVP + First-Timers</strong></td>
             <td>❌</td>
             <td>❌</td>
             <td>❌</td>
