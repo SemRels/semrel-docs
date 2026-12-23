@@ -70,8 +70,8 @@ ref: registry.example:5000/team/api:{version}
 
 ## Konfiguration und Umgebungsvariablen
 
-Semrel bildet `args.image` und `args.ref` auf die Umgebung des
-Plugin-Subprozesses ab.
+Semrel sendet `args.image` und `args.ref` im Release-Kontext an das Plugin;
+sie können auch als Umgebungsvariablen `SEMREL_PLUGIN_*` gesetzt werden.
 
 | Konfiguration / Variable | Erforderlich | Standard | Beschreibung |
 | --- | --- | --- | --- |
@@ -114,23 +114,22 @@ Daemon- oder Registry-Fehler keine Zugangsdaten offenlegen.
 
 ## Dry-Run-Verhalten
 
-Ein direkter Plugin-Dry-Run benötigt weiterhin Docker-CLI, Daemon und
+Ein Plugin-Dry-Run benötigt weiterhin Docker-CLI, Daemon und
 Quell-Image. Er inspiziert Quelle und Ziel und meldet, ob der Tag erstellt,
 ersetzt oder beibehalten würde. Er taggt und pusht nie und erstellt daher
 weder einen lokalen Ziel-Tag noch ein entferntes Manifest.
 
 ```bash
-SEMREL_PLUGIN_IMAGE=acme-api:build \
-SEMREL_PLUGIN_REF='ghcr.io/acme/api:{version}' \
-SEMREL_VERSION=v1.4.0 \
-SEMREL_DRY_RUN=true \
-semrel-plugin-publisher-docker
+semrel plugin call @semrel/publisher-docker --phase release \
+  --arg image=acme-api:build \
+  --arg ref='ghcr.io/acme/api:{version}' \
+  --version v1.4.0 --dry-run
 ```
 
 :::caution[Aktuelle Einschränkung des semrel-Dry-Runs]
 `semrel release --dry-run` listet Release-Phase-Plugins derzeit auf, ruft sie
-aber nicht auf. Führe `semrel-plugin-publisher-docker` direkt mit
-`SEMREL_DRY_RUN=true` aus, um den Plan dieses Plugins zu prüfen.
+aber nicht auf. Rufe das Plugin mit `semrel plugin call … --dry-run` auf
+(siehe oben), um den Plan dieses Plugins zu prüfen.
 :::
 
 ## Explizite Nicht-Ziele

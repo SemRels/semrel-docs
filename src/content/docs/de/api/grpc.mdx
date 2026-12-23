@@ -5,11 +5,30 @@ description: Vollständige Referenz für die Protobuf-/gRPC-Plugin-API von semre
 
 import { Aside } from '@astrojs/starlight/components';
 
-Der Plugin-Vertrag von semrel ist in [`api/proto/v1/semantic_release.proto`](https://github.com/GoSemantics/semrel/blob/main/api/proto/v1/semantic_release.proto) definiert. Alle Plugin-Typen implementieren einen oder mehrere der unten beschriebenen Services.
+Der Plugin-Vertrag von semrel (Protobuf-Paket `semantic_release.v1`) ist in [`api/proto/v1/semantic_release.proto`](https://github.com/SemRels/semrel-api/blob/main/api/proto/v1/semantic_release.proto) im Repository `semrel-api` definiert. Er besteht aus 8 Services mit 14 RPCs. Jedes Plugin bedient `MetadataPlugin` sowie einen oder mehrere der unten beschriebenen Kategorie-Services.
 
 <Aside type="note">
   Die Proto-Datei ist die maßgebliche Quelle. Diese Seite dokumentiert den aktuellen Stand der API.
 </Aside>
+
+## Transport und Handshake
+
+gRPC ist das **einzige** Plugin-Protokoll ([ADR-001](https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-001-grpc-plugin-transport.md)); das frühere Protokoll aus Umgebungsvariablen, stdout und Exit-Code wurde entfernt.
+
+1. semrel startet die Plugin-Binärdatei mit `SEMREL_PLUGIN=semrel-v1` (dem Magic Cookie von [hashicorp/go-plugin](https://github.com/hashicorp/go-plugin)) und `PLUGIN_PROTOCOL_VERSIONS=1`.
+2. Das Plugin lauscht auf `127.0.0.1` und gibt genau eine Handshake-Zeile auf stdout aus: `1|1|tcp|127.0.0.1:PORT|grpc`.
+3. semrel verbindet sich, ruft `MetadataPlugin.GetInfo` auf, danach den RPC der aktuellen Lifecycle-Phase, und beendet das Plugin anschließend.
+
+In Go geschriebene Plugins bekommen all das vom [Go-SDK](/de/plugins/sdk/). Plugins in anderen Sprachen müssen zusätzlich den Health-Service `grpc.health.v1` (Service-Name `plugin`) bedienen und sollten `plugin.GRPCController/Shutdown` implementieren — siehe [Plugins in anderen Sprachen](/de/guide/plugin-development/#plugins-in-anderen-sprachen).
+
+| Phase | RPC |
+|---|---|
+| `condition` | `CIConditionPlugin.VerifyConditions` |
+| Commit-Analyse | `CommitAnalyzerPlugin.AnalyzeCommits` |
+| `generator` | `ChangelogGeneratorPlugin.GenerateNotes` (die Notes ersetzen den Changelog) |
+| `pre-tag` | `FilesUpdaterPlugin.UpdateFiles` |
+| `release` | `PublisherPlugin.Publish`, `ProviderPlugin.CreateRelease`, `HooksPlugin.OnSuccess` oder `FilesUpdaterPlugin.UpdateFiles` — je nachdem, was das Plugin bedient |
+
 
 ## Gemeinsame Typen
 
@@ -34,6 +53,24 @@ Der Plugin-Vertrag von semrel ist in [`api/proto/v1/semantic_release.proto`](htt
 | `author_email` | string | E-Mail-Adresse des Commit-Autors |
 | `timestamp` | int64 | Unix-Zeitstempel (Sekunden) |
 
+### `Contributor`
+
+| Feld | Typ | Beschreibung |
+|---|---|---|
+| `name` | string | Name der beitragenden Person |
+| `email` | string | E-Mail der beitragenden Person |
+| `commits` | int32 | Anzahl Commits im Release-Fenster |
+| `first_contribution` | bool | `true`, wenn es der erste Beitrag in einer Release ist |
+
+### `ExecutionReport`
+
+Optionaler Bericht, den die meisten RPCs zurückgeben. semrel gibt `output` im Log aus.
+
+| Feld | Typ | Beschreibung |
+|---|---|---|
+| `output` | string | Lesbare Ausgabe (was ein Plugin früher auf stdout geschrieben hat) |
+| `summary_json` | string | Maschinenlesbare JSON-Zusammenfassung, z. B. für Dry-Run-Berichte |
+
 ### `ReleaseContext`
 
 Wird an jedes Plugin-RPC übergeben. Enthält alle Informationen, die ein Plugin braucht.
@@ -49,6 +86,36 @@ Wird an jedes Plugin-RPC übergeben. Enthält alle Informationen, die ein Plugin
 | `commits` | []Commit | Commits seit der letzten Release |
 | `dry_run` | bool | Wenn `true`, dürfen Plugins keine Seiteneffekte ausführen |
 | `config` | map\<string, string\> | Plugin-`args` aus `.semrel.yaml` |
+| `current_version` | string | Aktuelle Projektversion |
+| `version` | string | Aufgelöste Release-Version |
+| `tag_name` | string | Vollständiger Tag-Name der Release |
+| `tag_prefix` | string | Konfiguriertes Tag-Präfix |
+| `bump` | string | Berechnete Bump-Stufe |
+| `changelog` | string | Erzeugter Changelog-Inhalt |
+| `package_name` | string | Workspace-Paketname (gesetzt von `semrel workspace`) |
+| `package_path` | string | Absolutes Paketverzeichnis (gesetzt von `semrel workspace`) |
+| `contributors` | []Contributor | Beitragende im Release-Fenster |
+| `phase` | string | Lifecycle-Phase, für die das Plugin aufgerufen wird |
+
+---
+
+## `MetadataPlugin`
+
+Wird von jedem Plugin bedient (beim Go-SDK automatisch).
+
+### `GetInfo`
+
+```protobuf
+rpc GetInfo(GetInfoRequest) returns (GetInfoResponse);
+```
+
+| Antwortfeld | Typ | Beschreibung |
+|---|---|---|
+| `name` | string | Plugin-Name |
+| `version` | string | Plugin-Version |
+| `categories` | []PluginCategory | Rollen der Binärdatei (`PROVIDER`, `CONDITION`, `ANALYZER`, `GENERATOR`, `UPDATER`, `PUBLISHER`, `HOOKS`) |
+| `schema_version` | uint32 | Schema-Version des Dry-Run-Berichts |
+| `supports_dry_run` | bool | Ob das Plugin `dry_run` beachtet |
 
 ---
 
@@ -95,6 +162,12 @@ rpc CreateRelease(CreateReleaseRequest) returns (CreateReleaseResponse);
 | `ctx` | ReleaseContext | Release-Kontext |
 | `changelog` | string | Gerenderte Release Notes aus `ChangelogGeneratorPlugin` |
 
+| Antwortfeld | Typ | Beschreibung |
+|---|---|---|
+| `release_url` | string | URL der erstellten Release |
+| `release_id` | string | Plattformabhängige Release-Kennung |
+| `report` | ExecutionReport | Optionaler Bericht |
+
 ### `UploadAsset`
 
 Lädt ein Release-Artefakt in eine bestehende Release hoch.
@@ -109,6 +182,46 @@ rpc UploadAsset(UploadAssetRequest) returns (UploadAssetResponse);
 | `asset_path` | string | Absoluter Pfad im lokalen Dateisystem |
 | `asset_name` | string | Anzeigename / Dateiname in der Release |
 | `content_type` | string | MIME-Typ des Assets |
+
+| Antwortfeld | Typ | Beschreibung |
+|---|---|---|
+| `asset_url` | string | URL des hochgeladenen Assets |
+
+### `UpsertPullRequest`
+
+Erstellt oder aktualisiert den Release-Pull-/Merge-Request (genutzt vom [Release-PR-Modus](/de/guide/release-pr/)).
+
+```protobuf
+rpc UpsertPullRequest(UpsertPullRequestRequest) returns (UpsertPullRequestResponse);
+```
+
+| Anfragefeld | Typ | Beschreibung |
+|---|---|---|
+| `ctx` | ReleaseContext | Release-Kontext |
+| `head_branch` | string | Release-Branch |
+| `base_branch` | string | Ziel-Branch |
+| `title` | string | Titel des Pull Requests |
+| `body` | string | Beschreibung des Pull Requests |
+| `labels` | []string | Zu setzende Labels |
+| `draft` | bool | Als Entwurf öffnen |
+| `version` | string | Vorgeschlagene Release-Version |
+
+### `ClosePullRequest`
+
+Schließt den offenen Release-Pull-Request, optional mit Kommentar.
+
+```protobuf
+rpc ClosePullRequest(ClosePullRequestRequest) returns (ClosePullRequestResponse);
+```
+
+| Anfragefeld | Typ | Beschreibung |
+|---|---|---|
+| `ctx` | ReleaseContext | Release-Kontext |
+| `head_branch` | string | Release-Branch |
+| `base_branch` | string | Ziel-Branch |
+| `comment` | string | Optionaler Kommentar vor dem Schließen |
+
+Beide RPCs liefern `pull_request` (`number`, `url`, `head_branch`, `base_branch`, `title`, `state`, `draft`) und `action` (`CREATED`, `UPDATED`, `UNCHANGED`, `CLOSED`, `NONE`). Provider ohne Release-PR-Unterstützung antworten mit gRPC `Unimplemented`; semrel meldet dann „release-PR mode not supported“.
 
 ---
 
@@ -126,6 +239,7 @@ rpc VerifyConditions(VerifyConditionsRequest) returns (VerifyConditionsResponse)
 |---|---|---|
 | `error_message` | string | Nicht leer bedeutet Abbruch. Leer bedeutet OK |
 | `details` | string | Lesbarer Hinweis zur Behebung |
+| `report` | ExecutionReport | Optionaler Bericht |
 
 ---
 
@@ -137,6 +251,7 @@ Analysiert Commits und bestimmt den erforderlichen SemVer-Bump.
 
 | Wert | Beschreibung |
 |---|---|
+| `BUMP_LEVEL_UNSPECIFIED` | Standardwert; wird als keine Release behandelt |
 | `BUMP_LEVEL_NONE` | Keine Release erforderlich |
 | `BUMP_LEVEL_PATCH` | Patch-Erhöhung (z. B. `1.0.0` → `1.0.1`) |
 | `BUMP_LEVEL_MINOR` | Minor-Erhöhung (z. B. `1.0.0` → `1.1.0`) |
@@ -152,6 +267,7 @@ rpc AnalyzeCommits(AnalyzeCommitsRequest) returns (AnalyzeCommitsResponse);
 |---|---|---|
 | `bump` | BumpLevel | Erforderlicher Versions-Bump |
 | `reason` | string | Lesbare Erklärung |
+| `report` | ExecutionReport | Optionaler Bericht |
 
 ---
 
@@ -168,6 +284,7 @@ rpc GenerateNotes(GenerateNotesRequest) returns (GenerateNotesResponse);
 | Antwortfeld | Typ | Beschreibung |
 |---|---|---|
 | `notes` | string | Gerendertes Changelog-Fragment (Markdown, RST usw.) |
+| `report` | ExecutionReport | Optionaler Bericht |
 
 ---
 
@@ -185,6 +302,25 @@ rpc UpdateFiles(UpdateFilesRequest) returns (UpdateFilesResponse);
 |---|---|---|
 | `updated_files` | []string | Pfade der geänderten Dateien |
 | `error_message` | string | Nicht leer zeigt einen Fehler an |
+| `report` | ExecutionReport | Optionaler Bericht |
+
+---
+
+## `PublisherPlugin`
+
+Veröffentlicht Pakete oder Artefakte (Registries, Paketindizes) in der Phase `release`.
+
+### `Publish`
+
+```protobuf
+rpc Publish(PublishRequest) returns (PublishResponse);
+```
+
+| Antwortfeld | Typ | Beschreibung |
+|---|---|---|
+| `published` | []string | Kennungen oder URLs der veröffentlichten Artefakte |
+| `error_message` | string | Nicht leer zeigt einen Fehler an |
+| `report` | ExecutionReport | Optionaler Bericht |
 
 ---
 
@@ -205,9 +341,11 @@ rpc OnSuccess(OnSuccessRequest) returns (OnSuccessResponse);
 | `ctx` | ReleaseContext | Release-Kontext |
 | `release_url` | string | URL der neu erstellten Release |
 
+Die Antwort enthält einen optionalen `report` (ExecutionReport).
+
 ### `OnFail`
 
-Wird aufgerufen, wenn die Pipeline auf einen nicht behebbaren Fehler stößt.
+Für Fehlerbenachrichtigungen reserviert. Der aktuelle semrel-Core ruft `OnFail` noch nicht auf; die Implementierung ist optional.
 
 ```protobuf
 rpc OnFail(OnFailRequest) returns (OnFailResponse);

@@ -309,6 +309,7 @@ export default defineConfig({
                 { label: 'from semantic-release', translations: { de: 'von semantic-release' }, link: '/plugins/migrations/semantic-release/' },
                 { label: 'from GoReleaser', translations: { de: 'von GoReleaser' }, link: '/plugins/migrations/goreleaser/' },
                 { label: 'from release-please', translations: { de: 'von release-please' }, link: '/plugins/migrations/release-please/' },
+                { label: 'Upgrading to gRPC plugins', translations: { de: 'Umstieg auf gRPC-Plugins' }, link: '/plugins/migrations/grpc-plugins/', ...newBadge('2026-12-23') },
               ],
             },
             {

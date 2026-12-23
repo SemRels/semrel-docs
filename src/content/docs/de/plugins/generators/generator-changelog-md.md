@@ -47,7 +47,7 @@ plugins:
 
 ## Wie es funktioniert
 
-1. semrel berechnet die Release-Version und sammelt Commits (`SEMREL_CHANGELOG` env var).
+1. semrel berechnet die Release-Version und sammelt Commits (`SEMREL_CHANGELOG` im Release-Kontext).
 2. Das `generator-changelog-md`-Plugin empfängt `SEMREL_CHANGELOG` und schreibt ein erweitertes `CHANGELOG.md` direkt auf die Disk (`keep_releases > 0` erforderlich).
 3. semrel committed automatisch alle geänderten, getrackte Dateien (inkl. `CHANGELOG.md`) bevor der Git-Tag erstellt wird.
 4. Der Tag zeigt auf den Commit mit dem erweiterten Changelog.

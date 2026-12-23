@@ -47,7 +47,7 @@ plugins:
 
 ## How it works
 
-1. semrel generates the release version and collects commits (`SEMREL_CHANGELOG` env var).
+1. semrel generates the release version and collects commits (`SEMREL_CHANGELOG` in the release context).
 2. The `generator-changelog-md` plugin receives `SEMREL_CHANGELOG` and writes an enhanced `CHANGELOG.md` directly to disk (`keep_releases > 0` required).
 3. semrel commits all modified tracked release files (including `CHANGELOG.md`) once before creating the git tag.
 4. The tag points to the commit that includes the enhanced changelog.

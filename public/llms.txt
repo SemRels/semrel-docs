@@ -21,8 +21,9 @@
 
 ## Plugins & Migrations (46 Official Plugins)
 
-- [Plugin Overview](https://www.semrel.io/plugins/overview/): Subprocess architecture, 8 categories, lifecycle phases, and environment variables.
+- [Plugin Overview](https://www.semrel.io/plugins/overview/): gRPC plugin protocol (go-plugin), 8 categories, lifecycle phases, and release context.
 - [Managing Plugins & Lockfiles](https://www.semrel.io/plugins/managing/): Installing, pinning with `.semrel.lock`, and air-gap restoring via `semrel plugin restore`.
+- [Upgrading to gRPC-only plugins](https://www.semrel.io/plugins/migrations/grpc-plugins/): BREAKING CHANGE — plugins speak only the gRPC protocol; upgrade semrel and plugins together, debug with `semrel plugin call`.
 - [Official Plugins Catalog](https://www.semrel.io/plugins/): All 46 officially maintained plugins.
 - [Migration Hub](https://www.semrel.io/plugins/migration/): Guides for migrating from [semantic-release](https://www.semrel.io/plugins/migrations/semantic-release/), [GoReleaser](https://www.semrel.io/plugins/migrations/goreleaser/), and [release-please](https://www.semrel.io/plugins/migrations/release-please/).
 - [Plugin Registry](https://www.semrel.io/plugins/registry/): Browsing and publishing plugins to `registry.semrel.io`.
@@ -94,7 +95,7 @@
 ## API & Infrastructure
 
 - [Registry API Reference](https://www.semrel.io/api/registry/): REST API for the plugin registry.
-- [gRPC API](https://www.semrel.io/api/grpc/): gRPC interface documentation.
+- [gRPC API](https://www.semrel.io/api/grpc/): The only plugin protocol — handshake, `semantic_release.v1` services and messages.
 - [Web Service](https://www.semrel.io/infrastructure/web-service/): How the hosted semrel infrastructure is run.
 
 ## External Resources
