@@ -50,7 +50,7 @@ For compatibility with `@semantic-release/exec` terminology, these keys can repl
 | Argument | SemRel phase | Behavior |
 | --- | --- | --- |
 | `verifyConditionsCmd` | `condition` | Gates the release. |
-| `generateNotesCmd` | `generator` | Stdout becomes `SEMREL_CHANGELOG`; diagnostics belong on stderr. |
+| `generateNotesCmd` | `generator` | The command's stdout is returned as the release notes and replaces the changelog; diagnostics belong on stderr. |
 | `verifyReleaseCmd` | `pre-tag` | Runs before `prepareCmd`. |
 | `prepareCmd` | `pre-tag` | Prepares build output or generated files. |
 | `publishCmd` | `release` | Runs before `successCmd`. |
@@ -72,7 +72,7 @@ Commands also support standalone `${nextRelease.version}`, `${lastRelease.versio
 
 ## Behavior
 
-POSIX shells are invoked with `-c`, PowerShell with `-NoProfile -NonInteractive -Command`, and `cmd.exe` with `/D /S /C`. Non-zero exit codes and timeouts fail the plugin; on Unix a timeout terminates the whole shell process group. When `SEMREL_DRY_RUN=true`, commands are logged and skipped unless `runInDryRun` is enabled.
+POSIX shells are invoked with `-c`, PowerShell with `-NoProfile -NonInteractive -Command`, and `cmd.exe` with `/D /S /C`. Non-zero exit codes of the command and timeouts make the plugin return an error to semrel; on Unix a timeout terminates the whole shell process group. When `SEMREL_DRY_RUN=true`, commands are logged and skipped unless `runInDryRun` is enabled.
 
 ## Security
 

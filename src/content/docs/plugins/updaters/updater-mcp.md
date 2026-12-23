@@ -124,8 +124,8 @@ Unpinned (`@latest`), range (`^1.0.0`, `>=1.0`) and digest references, other ser
 ## Behavior
 
 - **Formatting is preserved byte-for-byte:** edits replace only the affected JSON string literals. Key order, indentation, line endings, escapes and a missing final newline stay as they are.
-- **Dry run:** with `SEMREL_DRY_RUN=true` nothing is written. The plugin prints a unified diff of every change on stdout, `[dry-run]` log lines on stderr and a machine-readable `plugin_dry_run_summary={...}` line listing each file, its kind and the changed JSON paths.
-- **Errors:** the plugin exits non-zero when the version is missing or not valid SemVer, a configured file or glob matches nothing (unless `optional: true`), a file is not a JSON object, a `server.json` has no string `version`, or `pin_references` is enabled without `package_name` and without any `server.json` package to derive it from.
+- **Dry run:** with `SEMREL_DRY_RUN=true` nothing is written. The plugin reports a unified diff of every change and `[dry-run]` log lines in its report output (shown in the semrel log) and a machine-readable summary listing each file, its kind and the changed JSON paths.
+- **Errors:** `UpdateFiles` returns an error, and semrel aborts the release, when the version is missing or not valid SemVer, a configured file or glob matches nothing (unless `optional: true`), a file is not a JSON object, a `server.json` has no string `version`, or `pin_references` is enabled without `package_name` and without any `server.json` package to derive it from.
 
 ## Source
 

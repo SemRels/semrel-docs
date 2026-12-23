@@ -50,7 +50,7 @@ Zur Kompatibilität mit der Begrifflichkeit von `@semantic-release/exec` können
 | Argument | SemRel-Phase | Verhalten |
 | --- | --- | --- |
 | `verifyConditionsCmd` | `condition` | Entscheidet, ob die Release startet. |
-| `generateNotesCmd` | `generator` | Stdout wird zu `SEMREL_CHANGELOG`; Diagnosen gehören auf stderr. |
+| `generateNotesCmd` | `generator` | Die stdout-Ausgabe des Befehls wird als Release Notes zurückgegeben und ersetzt den Changelog; Diagnosen gehören auf stderr. |
 | `verifyReleaseCmd` | `pre-tag` | Läuft vor `prepareCmd`. |
 | `prepareCmd` | `pre-tag` | Bereitet Build-Ausgaben oder generierte Dateien vor. |
 | `publishCmd` | `release` | Läuft vor `successCmd`. |
@@ -72,7 +72,7 @@ Befehle unterstützen zusätzlich die Platzhalter `${nextRelease.version}`, `${l
 
 ## Verhalten
 
-POSIX-Shells werden mit `-c` aufgerufen, PowerShell mit `-NoProfile -NonInteractive -Command` und `cmd.exe` mit `/D /S /C`. Exit-Codes ungleich null und Timeouts lassen das Plugin fehlschlagen; unter Unix beendet ein Timeout die gesamte Prozessgruppe der Shell. Bei `SEMREL_DRY_RUN=true` werden Befehle protokolliert und übersprungen, sofern `runInDryRun` nicht aktiviert ist.
+POSIX-Shells werden mit `-c` aufgerufen, PowerShell mit `-NoProfile -NonInteractive -Command` und `cmd.exe` mit `/D /S /C`. Exit-Codes ungleich null des Befehls und Timeouts lassen das Plugin einen Fehler an semrel zurückgeben; unter Unix beendet ein Timeout die gesamte Prozessgruppe der Shell. Bei `SEMREL_DRY_RUN=true` werden Befehle protokolliert und übersprungen, sofern `runInDryRun` nicht aktiviert ist.
 
 ## Sicherheit
 

@@ -132,7 +132,7 @@ plugins:
 
 ## Verhalten
 
-Im Dry-Run wird nichts geschrieben: Logs und eine maschinenlesbare Zeile `plugin_dry_run_summary={...}` gehen nach stderr, ein Unified Diff nach stdout. Außerhalb des Dry-Runs werden die aktualisierten Pfade zeilenweise auf stdout ausgegeben.
+Im Dry-Run wird nichts geschrieben: Logs und ein Unified Diff erscheinen in der Report-Ausgabe, dazu eine maschinenlesbare Zusammenfassung. Außerhalb des Dry-Runs werden die aktualisierten Pfade als aktualisierte Dateien an semrel zurückgegeben.
 
 ## Quelle
 

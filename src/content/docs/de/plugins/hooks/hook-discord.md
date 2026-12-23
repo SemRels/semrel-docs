@@ -56,7 +56,7 @@ plugins:
 
 ## Verhalten
 
-Bei `SEMREL_DRY_RUN=true` gibt das Plugin das erzeugte JSON-Payload auf stdout aus, ohne einen Webhook-Aufruf zu senden. Im regulären Betrieb sendet es ein Discord-Embed mit Version, Changelog-Auszug, Repository-Link und optionalen Contributor-Ehrungen.
+Bei `SEMREL_DRY_RUN=true` meldet das Plugin das erzeugte JSON-Payload in seiner Report-Ausgabe (im semrel-Log sichtbar), ohne einen Webhook-Aufruf zu senden. Im regulären Betrieb sendet es ein Discord-Embed mit Version, Changelog-Auszug, Repository-Link und optionalen Contributor-Ehrungen.
 
 ## Quelle
 

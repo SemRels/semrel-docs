@@ -45,7 +45,7 @@ Das Plugin selbst liest nur `SEMREL_PLUGIN_COMMAND`, aber der von ihm ausgeführ
 
 ## Verhalten
 
-Mit `command: 'test "$SEMREL_BRANCH" = "main"'` beendet sich das Plugin auf `main` mit `0` und auf jeder anderen Branch mit einem Exit-Code ungleich null.
+Mit `command: 'test "$SEMREL_BRANCH" = "main"'` ist die Bedingung auf `main` erfüllt; auf jeder anderen Branch liefert `VerifyConditions` einen Fehler und semrel bricht die Release ab.
 
 ## Quelle
 

@@ -38,7 +38,7 @@ This plugin does not consume any shared `SEMREL_*` release context variables dir
 
 ## Behavior
 
-The plugin checks the CI environment and succeeds when `BITBUCKET_PIPELINE_UUID` is non-empty. If `SEMREL_PLUGIN_BRANCH` is set, it also requires `BITBUCKET_BRANCH` to match. Outside Bitbucket Pipelines it exits non-zero to stop the release pipeline.
+The plugin checks the CI environment and succeeds when `BITBUCKET_PIPELINE_UUID` is non-empty. If `SEMREL_PLUGIN_BRANCH` is set, it also requires `BITBUCKET_BRANCH` to match. Outside Bitbucket Pipelines it returns an error from `VerifyConditions`, and semrel aborts the release.
 
 ## Source
 

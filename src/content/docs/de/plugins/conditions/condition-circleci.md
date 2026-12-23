@@ -38,7 +38,7 @@ Dieses Plugin benötigt keine gemeinsamen `SEMREL_*`-Release-Kontextvariablen.
 
 ## Verhalten
 
-Das Plugin prüft die CI-Umgebung und ist erfolgreich, wenn `CIRCLECI=true` gesetzt ist. Ist `SEMREL_PLUGIN_BRANCH` gesetzt, muss zudem `CIRCLE_BRANCH` übereinstimmen. Außerhalb von CircleCI beendet es sich mit einem Fehlercode und stoppt die Pipeline.
+Das Plugin prüft die CI-Umgebung und ist erfolgreich, wenn `CIRCLECI=true` gesetzt ist. Ist `SEMREL_PLUGIN_BRANCH` gesetzt, muss zudem `CIRCLE_BRANCH` übereinstimmen. Außerhalb von CircleCI liefert es über `VerifyConditions` einen Fehler, und semrel bricht die Release ab.
 
 ## Quelle
 

@@ -124,8 +124,8 @@ Ungepinnte (`@latest`), Bereichs- (`^1.0.0`, `>=1.0`) und Digest-Referenzen, Pak
 ## Verhalten
 
 - **Formatierung bleibt byte-genau erhalten:** Es werden nur die betroffenen JSON-String-Literale ersetzt. Schlüsselreihenfolge, Einrückung, Zeilenenden, Escapes und ein fehlender abschließender Zeilenumbruch bleiben unverändert.
-- **Dry-Run:** Mit `SEMREL_DRY_RUN=true` wird nichts geschrieben. Das Plugin gibt auf stdout einen Unified Diff aller Änderungen, auf stderr `[dry-run]`-Logzeilen sowie eine maschinenlesbare Zeile `plugin_dry_run_summary={...}` mit jeder Datei, ihrer Art und den geänderten JSON-Pfaden aus.
-- **Fehler:** Das Plugin endet mit einem Fehler, wenn die Version fehlt oder kein gültiges SemVer ist, eine konfigurierte Datei bzw. ein Glob nichts findet (außer bei `optional: true`), eine Datei kein JSON-Objekt ist, eine `server.json` kein String-`version` hat oder `pin_references` ohne `package_name` und ohne ableitbares `server.json`-Paket aktiviert ist.
+- **Dry-Run:** Mit `SEMREL_DRY_RUN=true` wird nichts geschrieben. Das Plugin meldet einen Unified Diff aller Änderungen und `[dry-run]`-Logzeilen in seiner Report-Ausgabe (im semrel-Log sichtbar) sowie eine maschinenlesbare Zusammenfassung mit jeder Datei, ihrer Art und den geänderten JSON-Pfaden.
+- **Fehler:** `UpdateFiles` liefert einen Fehler, und semrel bricht die Release ab, wenn die Version fehlt oder kein gültiges SemVer ist, eine konfigurierte Datei bzw. ein Glob nichts findet (außer bei `optional: true`), eine Datei kein JSON-Objekt ist, eine `server.json` kein String-`version` hat oder `pin_references` ohne `package_name` und ohne ableitbares `server.json`-Paket aktiviert ist.
 
 ## Quelle
 
