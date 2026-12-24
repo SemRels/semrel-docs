@@ -56,7 +56,7 @@ plugins:
 
 ## Example Embed
 
-When `SEMREL_DRY_RUN=true`, the plugin prints the JSON webhook payload to stdout without sending an HTTP request. On a live release, it posts an embed containing the release title, changelog summary, version, repository, and optional contributor shoutouts.
+When `SEMREL_DRY_RUN=true`, the plugin reports the JSON webhook payload in its report output (shown in the semrel log) without sending an HTTP request. On a live release, it posts an embed containing the release title, changelog summary, version, repository, and optional contributor shoutouts.
 
 ## Source
 

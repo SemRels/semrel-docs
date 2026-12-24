@@ -33,7 +33,7 @@ Dieses Plugin benötigt keine der gemeinsamen `SEMREL_*`-Release-Kontextvariable
 
 ## Verhalten
 
-Wenn `GITEA_ACTIONS=true`, ist die Bedingung erfüllt. Außerhalb von Gitea Actions beendet sich das Plugin mit einem Exit-Code ungleich null, sodass die Release nicht fortgesetzt wird.
+Wenn `GITEA_ACTIONS=true`, ist die Bedingung erfüllt. Außerhalb von Gitea Actions liefert das Plugin über `VerifyConditions` einen Fehler, sodass semrel die Release abbricht.
 
 ## Quelle
 

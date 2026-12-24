@@ -38,7 +38,7 @@ This plugin does not consume any shared `SEMREL_*` release context variables dir
 
 ## Behavior
 
-The plugin checks the CI environment and succeeds when `CIRCLECI=true`. If `SEMREL_PLUGIN_BRANCH` is set, it also requires `CIRCLE_BRANCH` to match. Outside CircleCI it exits non-zero to stop the release pipeline.
+The plugin checks the CI environment and succeeds when `CIRCLECI=true`. If `SEMREL_PLUGIN_BRANCH` is set, it also requires `CIRCLE_BRANCH` to match. Outside CircleCI it returns an error from `VerifyConditions`, and semrel aborts the release.
 
 ## Source
 

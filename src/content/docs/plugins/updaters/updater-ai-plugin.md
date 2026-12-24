@@ -132,7 +132,7 @@ plugins:
 
 ## Behavior
 
-In dry-run mode nothing is written: logs and a machine-readable `plugin_dry_run_summary={...}` line go to stderr, a unified diff goes to stdout. Outside dry-run, the updated paths are printed on stdout, one per line.
+In dry-run mode nothing is written: logs and a unified diff appear in the report output, plus a machine-readable summary. Outside dry-run, the updated paths are returned to semrel as the updated files.
 
 ## Source
 

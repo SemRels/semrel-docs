@@ -24,7 +24,7 @@ semrel plugin install @semrel/generator-changelog-md
 Two settings are **mandatory** for the plugin to write `CHANGELOG.md` to disk:
 
 1. `commit_changelog: false` — tells semrel to skip its built-in write and let the plugin handle it.
-2. `keep_releases: "1"` (or higher) — without this the plugin only outputs to stdout and writes nothing.
+2. `keep_releases: "1"` (or higher) — without this the plugin only returns the notes to semrel and writes nothing.
 
 </Aside>
 
@@ -47,7 +47,7 @@ plugins:
 
 ## How it works
 
-1. semrel generates the release version and collects commits (`SEMREL_CHANGELOG` env var).
+1. semrel generates the release version and collects commits (`SEMREL_CHANGELOG` in the release context).
 2. The `generator-changelog-md` plugin receives `SEMREL_CHANGELOG` and writes an enhanced `CHANGELOG.md` directly to disk (`keep_releases > 0` required).
 3. semrel commits all modified tracked release files (including `CHANGELOG.md`) once before creating the git tag.
 4. The tag points to the commit that includes the enhanced changelog.
@@ -56,7 +56,7 @@ plugins:
 
 | Name | Required | Default | Description |
 |---|---|---|---|
-| `SEMREL_PLUGIN_KEEP_RELEASES` | **Yes** (to write to disk) | `0` | Number of releases to keep fully expanded. `0` = stdout only, nothing written to disk. |
+| `SEMREL_PLUGIN_KEEP_RELEASES` | **Yes** (to write to disk) | `0` | Number of releases to keep fully expanded. `0` = notes returned only, nothing written to disk. |
 | `SEMREL_PLUGIN_TEMPLATE` | no | built-in | Path to a custom Go template. |
 | `SEMREL_PLUGIN_MAX_COMMITS` | no | `100` | Maximum commits to include. |
 | `SEMREL_PLUGIN_GROUP_BY_TYPE` | no | `true` | Group commits by Conventional Commit type. |

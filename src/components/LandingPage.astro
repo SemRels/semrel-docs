@@ -199,8 +199,8 @@ const features = [
     badge: 'Pipeline',
     title: isDe ? '8 Modulare Plugin-Kategorien' : '8 Modular Plugin Categories',
     desc: isDe
-      ? 'Condition, Analyzer, Generator, Updater, Packager (.deb/.rpm/.apk), Publisher (OCI/Docker/npm/PyPI/Crates/HTTP), Provider & Hook — sprachunabhängig per Subprocess-Protokoll.'
-      : 'Condition, Analyzer, Generator, Updater, Packager (.deb/.rpm/.apk), Publisher (OCI/Docker/npm/PyPI/Crates/HTTP), Provider & Hook — language-agnostic via subprocess contract.',
+      ? 'Condition, Analyzer, Generator, Updater, Packager (.deb/.rpm/.apk), Publisher (OCI/Docker/npm/PyPI/Crates/HTTP), Provider & Hook — sprachunabhängig per gRPC-Plugin-Protokoll.'
+      : 'Condition, Analyzer, Generator, Updater, Packager (.deb/.rpm/.apk), Publisher (OCI/Docker/npm/PyPI/Crates/HTTP), Provider & Hook — language-agnostic via the gRPC plugin protocol.',
   },
   {
     badge: 'Monorepo',
@@ -279,10 +279,10 @@ const roadmap = [
   {
     ver: 'v0.1 – v0.10',
     status: 'shipped',
-    title: isDe ? 'Zero-Dependency Core & Subprocess Runtime' : 'Zero-Dependency Core & Subprocess Runtime',
+    title: isDe ? 'Zero-Dependency Core & gRPC Plugin Runtime' : 'Zero-Dependency Core & gRPC Plugin Runtime',
     desc: isDe
-      ? 'Statische Go-Binärdatei ohne Node.js-Abhängigkeiten, Subprocess-Plugin-Architektur und semrel doctor Pre-Flight-Analysen.'
-      : 'Static Go binary without Node.js dependencies, subprocess plugin runtime, and semrel doctor pre-flight diagnostics.',
+      ? 'Statische Go-Binärdatei ohne Node.js-Abhängigkeiten, gRPC-Plugin-Architektur (go-plugin) und semrel doctor Pre-Flight-Analysen.'
+      : 'Static Go binary without Node.js dependencies, gRPC plugin runtime (go-plugin), and semrel doctor pre-flight diagnostics.',
   },
   {
     ver: 'v0.11 – v0.18',
@@ -834,8 +834,8 @@ const roadmap = [
       </h2>
       <p>
         {isDe
-          ? 'Jeder Schritt ist ein isoliertes Subprocess-Binary, gesteuert über Umgebungsvariablen (SEMREL_*) und abgesichert durch SHA-256-Checksummen.'
-          : 'Every step is an isolated subprocess binary driven by environment variables (SEMREL_*) and verified via SHA-256 checksums.'}
+          ? 'Jeder Schritt ist ein isoliertes Plugin-Binary, angesprochen über das semrel-gRPC-Protokoll und abgesichert durch SHA-256-Checksummen.'
+          : 'Every step is an isolated plugin binary driven over the semrel gRPC protocol and verified via SHA-256 checksums.'}
       </p>
     </div>
 

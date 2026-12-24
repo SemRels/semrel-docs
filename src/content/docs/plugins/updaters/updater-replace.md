@@ -99,7 +99,7 @@ Version templates always resolve to the bare SemVer value, even when SemRel repo
 
 Every rule is evaluated in memory first, and all `results` assertions must pass before a single file is written. This prevents partial updates when a regular expression drifts. Writes go to a temporary file in the target directory followed by an atomic rename, preserving the original permission bits and existing CRLF line endings.
 
-In a dry run the plugin still performs matching, templating, and assertion validation, reports the files it would update, and writes nothing. Modified paths are printed to stdout, one per line; diagnostics go to stderr. A missing file match, invalid pattern, failed assertion, or write error exits non-zero.
+In a dry run the plugin still performs matching, templating, and assertion validation, reports the files it would update, and writes nothing. Modified paths are returned to semrel as the updated files; diagnostics appear in the report output. A missing file match, invalid pattern, failed assertion, or write error makes `UpdateFiles` return an error, and semrel aborts the release.
 
 ## Source
 

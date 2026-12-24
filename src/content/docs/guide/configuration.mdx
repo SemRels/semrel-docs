@@ -591,7 +591,7 @@ An ordered list of plugins to load for the release pipeline.
 | `uses` | string | yes* | Plugin type or install name. semrel resolves to `semrel-plugin-<uses>` |
 | `name` | string | no | Optional instance identifier (useful when the same plugin appears multiple times) |
 | `path` | string | no | Explicit path to a plugin binary (overrides `uses` resolution) |
-| `args` | map | no | Arbitrary key-value pairs passed to the plugin as `SEMREL_PLUGIN_*` environment variables |
+| `args` | map | no | Arbitrary key-value pairs passed to the plugin in `ReleaseContext.config` over gRPC |
 | `phase` | string | no | When to run: `condition`, `generator`, `pre-tag`, or `release` (default) |
 
 *Either `uses` or `path` must be set.
@@ -601,7 +601,7 @@ An ordered list of plugins to load for the release pipeline.
 | Phase | When it runs | Typical use |
 | --- | --- | --- |
 | `condition` | After config load, **before** any commit analysis or tag creation | `github-actions`, `gitlab-ci` — abort if environment is wrong |
-| `generator` | After version calculation and the built-in changelog, **before** files are updated or committed | `generator-release-notes` — replace `SEMREL_CHANGELOG` with generated content |
+| `generator` | After version calculation and the built-in changelog, **before** files are updated or committed | `generator-release-notes` — the notes returned by `GenerateNotes` replace the changelog |
 | `pre-tag` | After changelog generation, **before** release changes are committed and the git tag is created | `updater-go`, `updater-npm` — update versioned files so the tagged source contains the release version |
 | `release` | After the tag is created (default) | Providers, packagers, publishers, and hooks — publish artifacts and notify |
 
@@ -716,9 +716,13 @@ Use `path:` when you want to pin a specific local binary instead of the default 
   Install official plugins with `semrel plugin install <name>`. By default, the CLI downloads them to `~/.semrel/plugins/`.
 </Aside>
 
-### Plugin arguments as environment variables
+### Plugin arguments
 
-Every key in `args:` is exposed to the plugin process as an environment variable prefixed with `SEMREL_PLUGIN_`.
+Every key in `args:` is sent to the plugin over gRPC in the `config` map of the `ReleaseContext`. Plugins built with the Go SDK read it through `sdk.Getenv` under the key `SEMREL_PLUGIN_<KEY>`. The same setting may also be provided as a real `SEMREL_PLUGIN_<KEY>` environment variable (for example a CI secret); a value in `args:` takes precedence.
+
+<Aside type="caution" title="BREAKING CHANGE">
+  The `protocol` argument (`SEMREL_PLUGIN_PROTOCOL`) no longer exists — gRPC is the only plugin protocol, and setting it is a configuration error. See [Upgrading to gRPC-only plugins](/plugins/migrations/grpc-plugins/).
+</Aside>
 
 <Tabs>
   <TabItem label="YAML">
@@ -757,17 +761,17 @@ Every key in `args:` is exposed to the plugin process as an environment variable
   </TabItem>
 </Tabs>
 
-The plugin receives:
+The plugin can read:
 
-| Config key | Environment variable |
+| Config key | `sdk.Getenv` key / environment variable |
 | --- | --- |
 | `token` | `SEMREL_PLUGIN_TOKEN` |
 | `owner` | `SEMREL_PLUGIN_OWNER` |
 | `repo` | `SEMREL_PLUGIN_REPO` |
 
-Plugins also receive release context through standard environment variables:
+Plugins also receive the release context in the same `ReleaseContext` message (see the [gRPC API](/api/grpc/#releasecontext)). The Go SDK exposes it through `sdk.Getenv` under these keys — they are not process environment variables:
 
-| Variable | Description |
+| Key | Description |
 | --- | --- |
 | `SEMREL_CURRENT_VERSION` | The version before this release |
 | `SEMREL_NEXT_VERSION` | The new version being released |
@@ -803,7 +807,7 @@ plugins:
 
 The provider uses `SEMREL_COMMIT_HASHES` to find related pull requests or merge requests, then posts a release link. A hidden marker prevents duplicate comments for the same tag. The configured token must be able to read pull/merge requests and create comments or notes; see each provider's README for platform-specific permissions.
 
-semrel plugins are plain executables launched as subprocesses. They do not use gRPC.
+semrel plugins are plain executables that semrel starts as child processes and talks to exclusively over the [gRPC plugin protocol](/api/grpc/#transport-and-handshake).
 
 ---
 

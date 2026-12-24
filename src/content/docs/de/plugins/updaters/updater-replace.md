@@ -99,7 +99,7 @@ Versions-Templates liefern immer die nackte SemVer-Version, auch wenn SemRel ein
 
 Jede Regel wird zunächst vollständig im Speicher ausgewertet, und alle `results`-Zusicherungen müssen erfüllt sein, bevor eine einzige Datei geschrieben wird. So entstehen keine halbfertigen Änderungen, wenn ein regulärer Ausdruck nicht mehr passt. Geschrieben wird über eine temporäre Datei im Zielverzeichnis und ein anschließendes atomares Umbenennen; Dateirechte und vorhandene CRLF-Zeilenenden bleiben erhalten.
 
-Im Dry-Run führt das Plugin Matching, Templating und Zusicherungsprüfung weiterhin aus, meldet die Dateien, die es ändern würde, und schreibt nichts. Geänderte Pfade werden zeilenweise auf stdout ausgegeben, Diagnosen auf stderr. Ein fehlender Dateitreffer, ein ungültiges Muster, eine verletzte Zusicherung oder ein Schreibfehler führen zu einem Exit-Code ungleich null.
+Im Dry-Run führt das Plugin Matching, Templating und Zusicherungsprüfung weiterhin aus, meldet die Dateien, die es ändern würde, und schreibt nichts. Geänderte Pfade werden an semrel als aktualisierte Dateien zurückgegeben; Diagnosen erscheinen in der Report-Ausgabe. Ein fehlender Dateitreffer, ein ungültiges Muster, eine verletzte Zusicherung oder ein Schreibfehler lassen `UpdateFiles` einen Fehler liefern, und semrel bricht die Release ab.
 
 ## Quelle
 

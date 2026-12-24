@@ -7,7 +7,7 @@ description: Configuration reference for additional publishers and updaters.
 
 These plugins are available through the registry. The links below point to their source repositories.
 
-All use `SEMREL_VERSION`, falling back to `SEMREL_NEXT_VERSION`, and remove a leading `v`. `SEMREL_DRY_RUN=true` never publishes or changes files. Arguments in `.semrel.yaml` are exposed as `SEMREL_PLUGIN_` environment variables. Publishers use the `release` phase; updaters use `pre-tag`.
+All use `SEMREL_VERSION`, falling back to `SEMREL_NEXT_VERSION`, and remove a leading `v`. `SEMREL_DRY_RUN=true` never publishes or changes files. These names are release-context keys read through `sdk.Getenv`. Arguments in `.semrel.yaml` arrive in the release context and can also be set as `SEMREL_PLUGIN_` environment variables. Publishers use the `release` phase; updaters use `pre-tag`.
 
 ```yaml
 plugins:

@@ -35,7 +35,7 @@ This plugin does not require any of the shared `SEMREL_*` release context variab
 
 ## Behavior
 
-When `GITEA_ACTIONS=true`, the condition passes. Outside Gitea Actions, the plugin exits non-zero so the release does not continue.
+When `GITEA_ACTIONS=true`, the condition passes. Outside Gitea Actions, the plugin returns an error from `VerifyConditions`, so semrel aborts the release.
 
 ## Source
 

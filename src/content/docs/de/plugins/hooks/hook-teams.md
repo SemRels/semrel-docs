@@ -55,7 +55,7 @@ plugins:
 
 ## Dry-Run-Verhalten
 
-Wenn `SEMREL_DRY_RUN=true`, gibt das Plugin aus, was es senden würde, und beendet sich mit 0, ohne HTTP-Aufrufe auszuführen:
+Wenn `SEMREL_DRY_RUN=true`, meldet das Plugin, was es senden würde, und ist erfolgreich, ohne HTTP-Aufrufe auszuführen:
 
 ```
 hook-teams: [dry-run] would send Teams notification for v1.4.0

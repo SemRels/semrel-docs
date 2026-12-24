@@ -19,10 +19,10 @@ package. It has no Node.js dependency and is distributed as a single static bina
 
 ### Core design principles
 
-- **Plugin-based pipeline** — every stage is a separate subprocess binary. Core semrel has no
+- **Plugin-based pipeline** — every stage is a separate plugin binary. Core semrel has no
   built-in knowledge of GitHub, Slack, or Rust. Each capability is added by installing a plugin.
-- **Language-agnostic plugins** — plugins communicate through environment variables and process
-  exit codes. They can be written in Go, Python, Rust, Node.js, Bash, or any language.
+- **Language-agnostic plugins** — plugins speak the semrel gRPC plugin protocol (hashicorp/go-plugin,
+  ADR-001). They can be written in Go (official SDK) or any language with gRPC support.
 - **Supply-chain security** — all official releases are signed with Sigstore Cosign, include
   CycloneDX and SPDX SBOMs, and carry SLSA Level 1 provenance attestations.
 - **Monorepo support** — version multiple independent modules inside a single repository, each
@@ -86,22 +86,47 @@ semrel looks for it in: explicit `path:`, then `.semrel/plugins/`, `~/.semrel/pl
 
 ---
 
-## Plugin environment variables
+## Plugin protocol (gRPC only)
 
-All plugins receive these environment variables during execution:
+BREAKING CHANGE (ADR-001): plugins speak only the semrel gRPC plugin protocol. The former
+environment-variable / stdout / exit-code protocol has been removed. Upgrade semrel and all
+plugins together (`semrel plugin update`). Old env-protocol plugins fail with an upgrade error;
+semrel starts them with `SEMREL_DRY_RUN=true` so they cannot cause side effects.
 
-| Variable               | Description                                  |
-|------------------------|----------------------------------------------|
-| `SEMREL_VERSION`       | semrel CLI version                           |
-| `SEMREL_TAG_NAME`      | Full tag name (e.g. `v1.3.0`)                |
-| `SEMREL_CURRENT_VERSION` | Current project version                    |
-| `SEMREL_NEXT_VERSION`  | Next version determined by the analyzer      |
-| `SEMREL_BUMP`          | Bump level: `major`, `minor`, or `patch`     |
-| `SEMREL_BRANCH`        | Current git branch                           |
-| `SEMREL_TAG_PREFIX`    | Configured tag prefix                        |
-| `SEMREL_CHANGELOG`     | Generated changelog content                  |
-| `SEMREL_DRY_RUN`       | `true` if running in dry-run mode            |
-| `SEMREL_PLUGIN_<KEY>`  | Plugin-specific args from `args:` block      |
+- semrel starts a plugin with the hashicorp/go-plugin magic cookie `SEMREL_PLUGIN=semrel-v1`.
+- The plugin prints one handshake line, `1|1|tcp|127.0.0.1:PORT|grpc`, and serves gRPC.
+- Contract: protobuf package `semantic_release.v1` in `SemRels/semrel-api`
+  (`api/proto/v1/semantic_release.proto`), 8 services, 14 RPCs:
+  `MetadataPlugin.GetInfo`, `ProviderPlugin` (GetLastRelease, GetCommitsSince, CreateRelease,
+  UploadAsset, UpsertPullRequest, ClosePullRequest), `CIConditionPlugin.VerifyConditions`,
+  `CommitAnalyzerPlugin.AnalyzeCommits`, `ChangelogGeneratorPlugin.GenerateNotes`,
+  `FilesUpdaterPlugin.UpdateFiles`, `PublisherPlugin.Publish`, `HooksPlugin` (OnSuccess, OnFail).
+- Every RPC receives a `ReleaseContext`; plugin `args:` arrive in `ReleaseContext.config`.
+  Most responses carry an optional `ExecutionReport` (`output`, `summary_json`).
+- Non-Go plugins must also serve `grpc.health.v1` (service `plugin`) and should implement
+  `plugin.GRPCController/Shutdown`.
+- Running a plugin binary directly supports only `--version` and `--info`; anything else exits 2.
+- Debug a plugin with `semrel plugin call <path|name> [--phase P] [--arg k=v]... [--version V]
+  [--current-version V] [--tag-prefix P] [--changelog-file F] [--dry-run] [--json]`.
+- The `protocol` arg / `SEMREL_PLUGIN_PROTOCOL` no longer exist (configuration error).
+
+Release context keys (Go SDK: `sdk.Getenv(rc)`; these are ReleaseContext fields, not process
+environment variables):
+
+| Key                      | Description                                  |
+|--------------------------|----------------------------------------------|
+| `SEMREL_VERSION`         | Resolved release version                     |
+| `SEMREL_TAG_NAME`        | Full tag name (e.g. `v1.3.0`)                |
+| `SEMREL_CURRENT_VERSION` | Current project version                      |
+| `SEMREL_NEXT_VERSION`    | Next version determined by the analyzer      |
+| `SEMREL_BUMP`            | Bump level: `major`, `minor`, or `patch`     |
+| `SEMREL_BRANCH`          | Current git branch                           |
+| `SEMREL_TAG_PREFIX`      | Configured tag prefix                        |
+| `SEMREL_CHANGELOG`       | Generated changelog content                  |
+| `SEMREL_DRY_RUN`         | `true` if running in dry-run mode            |
+| `SEMREL_PLUGIN_<KEY>`    | Plugin args from `args:` (config); may also be set as a real environment variable, e.g. a CI secret |
+
+Upgrade guide: https://www.semrel.io/plugins/migrations/grpc-plugins/
 
 ---
 
@@ -246,12 +271,13 @@ A: No. semrel is a single static Go binary with zero Node.js dependency. Plugins
 standalone binaries.
 
 **Q: Can I write a plugin in Python?**
-A: Yes. Any executable that reads environment variables and returns the correct exit code is
-a valid semrel plugin.
+A: Yes. Any executable that implements the semrel gRPC plugin protocol (go-plugin handshake,
+`semantic_release.v1` services, `grpc.health.v1`) is a valid semrel plugin. See the Python
+example in `SemRels/semrel-api/examples/python`.
 
 **Q: How does semrel differ from semantic-release?**
 A: semantic-release is Node.js-based and uses a JavaScript plugin ecosystem. semrel is a
-Go binary, uses subprocess-based plugins in any language, and has stronger supply-chain
+Go binary, uses gRPC plugins (hashicorp/go-plugin) in any language, and has stronger supply-chain
 security defaults. semrel is designed for Go projects but supports all ecosystems.
 
 **Q: Does semrel support private repositories?**

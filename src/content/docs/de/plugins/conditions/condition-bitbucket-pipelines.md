@@ -38,7 +38,7 @@ Dieses Plugin benötigt keine gemeinsamen `SEMREL_*`-Release-Kontextvariablen.
 
 ## Verhalten
 
-Das Plugin prüft die CI-Umgebung und ist erfolgreich, sobald `BITBUCKET_PIPELINE_UUID` gesetzt ist. Wenn `SEMREL_PLUGIN_BRANCH` konfiguriert ist, wird zusätzlich geprüft, ob `BITBUCKET_BRANCH` übereinstimmt. Außerhalb von Bitbucket Pipelines beendet sich das Plugin mit einem Exit-Code ungleich null und stoppt die Pipeline.
+Das Plugin prüft die CI-Umgebung und ist erfolgreich, sobald `BITBUCKET_PIPELINE_UUID` gesetzt ist. Wenn `SEMREL_PLUGIN_BRANCH` konfiguriert ist, wird zusätzlich geprüft, ob `BITBUCKET_BRANCH` übereinstimmt. Außerhalb von Bitbucket Pipelines liefert das Plugin über `VerifyConditions` einen Fehler, und semrel bricht die Release ab.
 
 ## Quelle
 

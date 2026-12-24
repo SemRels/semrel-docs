@@ -592,7 +592,7 @@ Eine geordnete Liste von Plugins, die für die Release Pipeline geladen werden.
 | `uses` | string | ja* | Plugin-Typ oder Installationsname. semrel löst ihn zu `semrel-plugin-<uses>` auf |
 | `name` | string | nein | Optionaler Instanzbezeichner (praktisch, wenn dasselbe Plugin mehrfach vorkommt) |
 | `path` | string | nein | Expliziter Pfad zu einer Plugin-Binärdatei (überschreibt die Auflösung über `uses`) |
-| `args` | map | nein | Beliebige Schlüssel-Wert-Paare, die als `SEMREL_PLUGIN_*`-Umgebungsvariablen an das Plugin übergeben werden |
+| `args` | map | nein | Beliebige Schlüssel-Wert-Paare, die per gRPC in `ReleaseContext.config` an das Plugin übergeben werden |
 | `phase` | string | nein | Wann es ausgeführt wird: `condition`, `generator`, `pre-tag` oder `release` (Standard) |
 
 *Entweder `uses` oder `path` muss gesetzt sein.
@@ -602,7 +602,7 @@ Eine geordnete Liste von Plugins, die für die Release Pipeline geladen werden.
 | Phase | Wann sie läuft | Typische Verwendung |
 | --- | --- | --- |
 | `condition` | Nach dem Laden der Konfiguration, **vor** jeder Commit-Analyse oder Tag-Erstellung | `github-actions`, `gitlab-ci` — abbrechen, wenn die Umgebung nicht passt |
-| `generator` | Nach der Versionsberechnung und dem eingebauten Changelog, **bevor** Dateien aktualisiert oder committet werden | `generator-release-notes` — `SEMREL_CHANGELOG` durch erzeugten Inhalt ersetzen |
+| `generator` | Nach der Versionsberechnung und dem eingebauten Changelog, **bevor** Dateien aktualisiert oder committet werden | `generator-release-notes` — die von `GenerateNotes` zurückgegebenen Notes ersetzen den Changelog |
 | `pre-tag` | Nach der Changelog-Erzeugung, **bevor** Release-Änderungen committet und der git-Tag erstellt werden | `updater-go`, `updater-npm` — versionierte Dateien aktualisieren, damit der getaggte Quellcode die Release-Version enthält |
 | `release` | Nachdem der Tag erstellt wurde (Standard) | Provider, Packager, Publisher und Hooks — Artefakte veröffentlichen und benachrichtigen |
 
@@ -718,9 +718,13 @@ Verwende `path:`, wenn du eine bestimmte lokale Binärdatei statt des Standard-D
   Installiere offizielle Plugins mit `semrel plugin install <name>`. Standardmäßig lädt die CLI sie nach `~/.semrel/plugins/` herunter.
 </Aside>
 
-### Plugin-Argumente als Umgebungsvariablen
+### Plugin-Argumente
 
-Jeder Schlüssel in `args:` wird dem Plugin-Prozess als Umgebungsvariable mit dem Präfix `SEMREL_PLUGIN_` bereitgestellt.
+Jeder Schlüssel in `args:` wird per gRPC in der `config`-Map des `ReleaseContext` an das Plugin gesendet. Mit dem Go-SDK gebaute Plugins lesen ihn über `sdk.Getenv` unter dem Schlüssel `SEMREL_PLUGIN_<KEY>`. Dieselbe Einstellung kann auch als echte Umgebungsvariable `SEMREL_PLUGIN_<KEY>` gesetzt werden (z. B. als CI-Secret); ein Wert in `args:` hat Vorrang.
+
+<Aside type="caution" title="BREAKING CHANGE">
+  Das Argument `protocol` (`SEMREL_PLUGIN_PROTOCOL`) existiert nicht mehr — gRPC ist das einzige Plugin-Protokoll, und das Setzen ist ein Konfigurationsfehler. Siehe [Umstieg auf gRPC-only-Plugins](/de/plugins/migrations/grpc-plugins/).
+</Aside>
 
 <Tabs>
   <TabItem label="YAML">
@@ -759,17 +763,17 @@ Jeder Schlüssel in `args:` wird dem Plugin-Prozess als Umgebungsvariable mit de
   </TabItem>
 </Tabs>
 
-Das Plugin erhält:
+Das Plugin kann lesen:
 
-| Konfigurationsschlüssel | Umgebungsvariable |
+| Konfigurationsschlüssel | `sdk.Getenv`-Schlüssel / Umgebungsvariable |
 | --- | --- |
 | `token` | `SEMREL_PLUGIN_TOKEN` |
 | `owner` | `SEMREL_PLUGIN_OWNER` |
 | `repo` | `SEMREL_PLUGIN_REPO` |
 
-Plugins erhalten den Release-Kontext außerdem über Standard-Umgebungsvariablen:
+Plugins erhalten außerdem den Release-Kontext in derselben `ReleaseContext`-Nachricht (siehe [gRPC-API](/de/api/grpc/#releasecontext)). Das Go-SDK stellt ihn über `sdk.Getenv` unter diesen Schlüsseln bereit — es sind keine Umgebungsvariablen des Prozesses:
 
-| Variable | Beschreibung |
+| Schlüssel | Beschreibung |
 | --- | --- |
 | `SEMREL_CURRENT_VERSION` | Die Version vor diesem Release |
 | `SEMREL_NEXT_VERSION` | Die neue Version, die releast wird |
@@ -805,7 +809,7 @@ plugins:
 
 Der Provider nutzt `SEMREL_COMMIT_HASHES`, um zugehörige Pull Requests oder Merge Requests zu finden, und veröffentlicht anschließend einen Link zum Release. Ein versteckter Marker verhindert doppelte Kommentare zum selben Tag. Das konfigurierte Token muss Pull/Merge Requests lesen und Kommentare oder Notizen erstellen dürfen; plattformspezifische Berechtigungen stehen in der README des jeweiligen Providers.
 
-semrel-Plugins sind einfache ausführbare Dateien, die als Unterprozesse gestartet werden. Sie verwenden kein gRPC.
+semrel-Plugins sind einfache ausführbare Dateien, die semrel als Kindprozesse startet und ausschließlich über das [gRPC-Plugin-Protokoll](/de/api/grpc/#transport-und-handshake) anspricht.
 
 ---
 

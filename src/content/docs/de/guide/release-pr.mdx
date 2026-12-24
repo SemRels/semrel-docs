@@ -312,10 +312,10 @@ Der Schritt `git checkout -B` ist nötig, weil GitLab einen Detached `HEAD` ausc
 | [`@semrel/provider-gitlab`](/de/plugins/providers/provider-gitlab/) | ✅ Merge Requests (benötigt die Release-PR-Version; Token mit Scope `api`) |
 | andere Provider | ❌ semrel bricht mit „provider … does not support release-PR mode; upgrade it“ ab |
 
-Provider implementieren den Vertrag aus `github.com/SemRels/semrel-api/pullrequest`
-(`SEMREL_OPERATION=upsert-pull-request` / `close-pull-request`, `SEMREL_PR_*`-Eingaben und eine
-Ergebniszeile `semrel_pull_request={json}`) oder die gRPC-Methoden `ProviderPlugin.UpsertPullRequest` und
-`ClosePullRequest`. Siehe [Plugin-Entwicklung](/de/guide/plugin-development/).
+Provider implementieren die gRPC-Methoden [`ProviderPlugin.UpsertPullRequest` und
+`ClosePullRequest`](/de/api/grpc/#upsertpullrequest). Ein Provider, der mit gRPC `Unimplemented`
+antwortet, unterstützt den Release-PR-Modus nicht. Der frühere Umgebungsvariablen-Vertrag
+(`SEMREL_OPERATION` / `semrel_pull_request={json}`) existiert nicht mehr. Siehe [Plugin-Entwicklung](/de/guide/plugin-development/).
 
 ## Einschränkungen
 
