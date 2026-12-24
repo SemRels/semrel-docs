@@ -62,6 +62,22 @@ den Plugin-Seiten bleiben gültig.
 
 </Steps>
 
+## Noch nicht bereit für das Upgrade?
+
+Ältere semrel-Releases (0.32 und früher) lösen jeden ungepinnten `uses:`-Eintrag auf die neueste
+Plugin-Version in der Registry auf. Sobald gRPC-only-Plugin-Versionen veröffentlicht sind, würde
+eine solche Pipeline sie herunterladen und fehlschlagen. Pinne die letzten Plugin-Versionen mit
+dem bisherigen Protokoll, bis du semrel aktualisierst:
+
+```bash
+semrel plugin install @semrel/provider-github@0.8.2   # pinnt die Version in .semrel.lock
+semrel plugin restore                                 # CI: installiert genau, was .semrel.lock pinnt
+```
+
+Committe `.semrel.lock` neben `.semrel.yaml`; semrel installiert dann die gesperrten statt der
+neuesten Versionen. Alternativ pinnst du direkt mit `uses: "@semrel/provider-github@0.8.2"`.
+Aktualisiere beim semrel-Upgrade die Plugins im selben Schritt mit `semrel plugin update`.
+
 ## Mögliche Fehlermeldungen
 
 ### Ein altes Plugin

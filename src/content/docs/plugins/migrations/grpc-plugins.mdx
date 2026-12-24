@@ -62,6 +62,22 @@ pages stay valid.
 
 </Steps>
 
+## Not ready to upgrade yet?
+
+An older semrel release (0.32 and earlier) resolves every unpinned `uses:` entry to the newest
+plugin version in the registry. As soon as gRPC-only plugin versions are published, such a
+pipeline would download them and fail. Pin the last legacy-protocol plugin versions until you
+upgrade semrel:
+
+```bash
+semrel plugin install @semrel/provider-github@0.8.2   # pins the version in .semrel.lock
+semrel plugin restore                                 # CI: install exactly what .semrel.lock pins
+```
+
+Commit `.semrel.lock` next to `.semrel.yaml`; semrel then installs the locked versions instead of
+the latest ones. Alternatively pin inline with `uses: "@semrel/provider-github@0.8.2"`. When you
+upgrade semrel, upgrade the plugins with `semrel plugin update` in the same change.
+
 ## Errors you may see
 
 ### An old plugin
