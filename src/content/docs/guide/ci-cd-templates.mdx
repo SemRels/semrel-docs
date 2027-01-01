@@ -67,18 +67,28 @@ jobs:
 </TabItem>
 <TabItem label="GitLab CI">
 
-Uses the [GitLab CI release component](https://github.com/SemRels/condition-gitlab-ci/blob/main/templates/release.yml).
+Use the versioned [semrel GitLab CI/CD components](https://gitlab.com/semrels/components)
+for releases, merge request previews and commit linting:
 
 ```yaml
 # .gitlab-ci.yml
 include:
-  - remote: 'https://raw.githubusercontent.com/SemRels/condition-gitlab-ci/main/templates/release.yml'
+  - component: $CI_SERVER_FQDN/semrels/components/preview@v0.1.0
+  - component: $CI_SERVER_FQDN/semrels/components/lint@v0.1.0
+  - component: $CI_SERVER_FQDN/semrels/components/release@v0.1.0
     inputs:
-      dry_run: "false"
+      dry-run: true
 ```
 
-Set a masked, protected `SEMREL_TOKEN` CI/CD variable (Settings → CI/CD → Variables)
-with permission to push tags and create releases.
+The release job runs on protected default-branch pushes and defaults to the `deploy`
+stage. Configure semrel and its GitLab provider, check in `.semrel.lock`, and test
+the dry run before enabling a live release. A live release needs permission to
+push tags and create releases; a configured job token or a masked, protected
+`GITLAB_TOKEN` can be used as described in the component documentation. For
+rolling release merge requests use `release-mr` instead of `release`; it requires
+an API-scoped token. Self-Managed instances must mirror the component project.
+See the [component README](https://gitlab.com/semrels/components) for
+authentication, runner permissions, inputs and downstream outputs.
 
 </TabItem>
 <TabItem label="Bitbucket Pipelines">
